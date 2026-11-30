@@ -4821,7 +4821,7 @@ def test_the_forecast_alignment_sentence_comes_from_its_alignment_counts():
     assert (
         "The stored forecast's half-hourly changes fit best against the actual's "
         "changes labelled two half-hours earlier (a correlation of "
-        f"{best_value}, against {same_value} at the same label) (by coincidence "
+        f"{best_value}, against {same_value} at the same label; by coincidence "
         "the same pair of figures as above), the edge of the range checked."
         in limitations
     )
@@ -9227,7 +9227,8 @@ def test_q38s_answer_takes_its_shares_from_its_saved_output():
         f"({month_in_full(highest['settlement_month'])}) by month. Of the gap "
         f"below capacity, {shares['any notice']}% fell in half-hours when a "
         f"notice was in force for the unit ({shares['planned']}% planned, "
-        f"{shares['unplanned']}% unplanned); while the unit was generating, "
+        f"{shares['unplanned']}% unplanned); of the gap while the unit was "
+        "generating, "
         f"{percent_of(generating_with_notice, generating, 0)}%."
     )
 
