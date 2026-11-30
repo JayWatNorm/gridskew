@@ -52,10 +52,10 @@ position of every settlement date; analysis compares the first with the
 latest held. RF is the last run and stays in force once published, so its
 450-day offset needs no margin: it is after RF under today's 14-month
 timetable and under any shorter one. The seven-month RF proposed for
-settlement days from 1 October 2026 is one such
-shorter timetable; the capture is still after it. `R1` to `R3` are not
-standing rungs; Elexon stops serving a run once a later run replaces it, so
-a run not captured in its window cannot be recovered.
+settlement days from 1 October 2026 is one such shorter timetable; the
+capture is still after it. `R1` to `R3` are not standing rungs; Elexon
+stops serving a run once a later run replaces it, so a run not captured in
+its window cannot be recovered.
 
 Before downloading, each capture asks which run Elexon serves for the date
 (one settlement period, `/datasets/B1610`). If a later run has already

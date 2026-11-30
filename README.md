@@ -65,8 +65,8 @@ forecast, not a day-ahead one.
    metered output (`B1610`) per unit and half-hour settlement period.
 2. **Compare them with carbon forecast errors.** Join those shortfalls to
    national carbon intensity forecast error for the same periods.
-3. **Set them beside other things.** Planned and unplanned outages (`REMIT`)
-   and demand forecast error.
+3. **Set them beside outages and demand.** Compare them with planned and
+   unplanned outages (`REMIT`) and with demand forecast error.
 
 The [methods](docs/research-questions.md#terms) call the shortfall NESO did not
 instruct *unexplained shortfall*; the results page calls its positive part

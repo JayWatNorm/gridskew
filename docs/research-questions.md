@@ -542,9 +542,11 @@ after that first look at the data.
   all of the acceptance volume between the later acceptance's level and
   the PN carries the later acceptance's flag. When the flags differ,
   this rule can change the reported share flagged as a system action.
-- **Acceptance volume (added 30 November 2026, after the read).** "As
-  settlement measures it" means measured against the PN; settlement
-  measures each acceptance against the one before.
+- **Acceptance volume (added 30 November 2026, after the read).** The
+  volume is measured against the PN. Settlement measures each acceptance
+  against the level of the one before, so the two agree where one
+  acceptance is in force and can differ where acceptances follow one
+  another.
 
 ### Q25. How fragmented are instructions to units typed other (mostly batteries) and pumped storage compared with thermal plant?
 

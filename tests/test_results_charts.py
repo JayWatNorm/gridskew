@@ -3767,6 +3767,33 @@ def test_q25s_battery_shares_come_from_their_context_count():
     assert '<a href="results/context_q25_battery_named_units.csv">' in article
 
 
+# The saved outputs of the three hand-run queries that are not published.
+HAND_RUN_OUTPUTS_WITHOUT_QUERY = [
+    "q28_reverse_exploratory.csv",
+    "q28_reverse_strata_exploratory.csv",
+    "q28_wind_under_delivery_cut.csv",
+]
+
+
+def test_the_footer_counts_the_hand_run_queries_and_those_kept():
+    results = REPOSITORY / "docs" / "results"
+    kept = []
+    for path in sorted(results.glob("*.sql")):
+        kept.append(path.name)
+    page = PAGE.read_text(encoding="utf-8")
+    hand_run = len(kept) + len(HAND_RUN_OUTPUTS_WITHOUT_QUERY)
+
+    assert kept == ["q22_first_against_latest_run.sql", "q2_settlement_run_changes.sql"]
+    for output in HAND_RUN_OUTPUTS_WITHOUT_QUERY:
+        assert f'href="results/{output}"' in page
+    assert (
+        f"({NUMBER_WORDS[hand_run]} were run by hand: "
+        f"{NUMBER_WORDS[len(kept)]} are kept beside their saved outputs; for the "
+        "later looks at carbon misses and under-delivery and for wind's shortfall, "
+        "only the saved outputs are published)" in page
+    )
+
+
 def test_q25s_measure_says_its_share_counts_joined_instructions_not_energy():
     q25 = saved_output_rows("q25_instruction_fragmentation_corrected.csv")
     other = q5_rows(q25, "2", "other")
@@ -3775,11 +3802,11 @@ def test_q25s_measure_says_its_share_counts_joined_instructions_not_energy():
 
     assert joined["n"] == on_its_own["n"]
     assert (
-        f"The {whole(joined['under_10_minutes_pct'])}% counts instructions, with "
-        "those that touch or overlap joined into one run; it is not a share of "
-        "energy, and counted on their own, before joining, "
-        f"{whole(on_its_own['under_10_minutes_pct'])}% of the other group's "
-        "instructions last under 10 minutes.</dd>"
+        f"The {whole(joined['under_10_minutes_pct'])}% is a share of "
+        "instructions, each counted once, whose joined run lasts under 10 "
+        "minutes; it is not a share of energy. Counted on their own, before "
+        f"joining, {whole(on_its_own['under_10_minutes_pct'])}% of the other "
+        "group's instructions last under 10 minutes.</dd>"
         in article_text(PAGE.read_text(encoding="utf-8"), "q25")
     )
 
@@ -4779,14 +4806,24 @@ def test_the_forecast_alignment_sentence_comes_from_its_alignment_counts():
     best_value, same_value = step_pair(
         rows, FORECAST_AGAINST_ACTUAL, "all", best, SAME_LABEL
     )
+    actual_after, actual_same = step_pair(
+        rows, ACTUAL_WHOLE, "all", HALF_HOUR_AFTER, SAME_LABEL
+    )
     limitations = limitations_section(PAGE.read_text(encoding="utf-8"))
 
     assert best == TWO_HALF_HOURS_BEFORE
+    assert (best_value, same_value) == (actual_after, actual_same)
+    assert (
+        forecast[best]["step_correlation"]
+        != (by_offset(rows, ACTUAL_WHOLE, "all")[HALF_HOUR_AFTER]["step_correlation"])
+    )
     assert min(forecast, key=int) == best
     assert (
-        "The stored forecast's half-hourly changes fit the actual's best two "
-        f"half-hours earlier (a correlation of {best_value}, against {same_value} "
-        "at the same label), at the edge of the range checked." in limitations
+        "The stored forecast's half-hourly changes fit best against the actual's "
+        "changes labelled two half-hours earlier (a correlation of "
+        f"{best_value}, against {same_value} at the same label) (by coincidence "
+        "the same pair of figures as above), the edge of the range checked."
+        in limitations
     )
     assert "how its forecast lines up is not settled" not in limitations
 
@@ -6016,8 +6053,8 @@ def test_the_settlement_run_ages_are_the_measured_runs_in_months():
     expected = [
         "about one week (II), three weeks (SF), "
         f"{ages[0]}, {ages[1]}, {ages[2]} and {ages[3]} after the day for the "
-        "days studied here; for days from 1 October 2026 the final run is due at "
-        "about seven months.",
+        "days studied here; for days from 1 October 2026 a final run at about "
+        "seven months is proposed.",
         f"the {r2_months}-month run (R2) to 29 April",
     ]
     assert missing_phrases(expected) == []
@@ -8522,8 +8559,8 @@ def test_the_wind_fold_out_says_where_the_sign_turns_and_what_cannot_be_said():
         "higher actual. The comparison is of half-hours, not of an intervention; "
         "weather, demand and imports move with a wind shortfall too. A wind "
         "farm's shortfall against its own plan is not NESO's wind forecast miss, "
-        f"which wind and carbon misses{details_link('Q30')} measures, so the two "
-        "results measure different things.</dd>"
+        f"which the result on wind and carbon misses{details_link('Q30')} uses; "
+        "the two results measure different things.</dd>"
         in wind_article_fold_out("How I measured it")
     )
     assert "What cannot be said" not in in_view(page, "wind-shortfall")
@@ -9171,6 +9208,10 @@ def test_q38s_answer_takes_its_shares_from_its_saved_output():
     lowest, highest = lowest_and_highest_nuclear_month(rows)
     months = section_rows(rows, "1")
     shares, _total = gap_shares(rows, "gap_mwh", 1)
+    generating = nuclear_gap_by(rows, "gap_mwh", "output_state")["generating"]
+    generating_with_notice = (
+        generating - nuclear_gap_by(rows, "gap_mwh", "both")[("none", "generating")]
+    )
 
     assert all_months["units"] == "10"
     assert (
@@ -9186,7 +9227,8 @@ def test_q38s_answer_takes_its_shares_from_its_saved_output():
         f"({month_in_full(highest['settlement_month'])}) by month. Of the gap "
         f"below capacity, {shares['any notice']}% fell in half-hours when a "
         f"notice was in force for the unit ({shares['planned']}% planned, "
-        f"{shares['unplanned']}% unplanned)."
+        f"{shares['unplanned']}% unplanned); while the unit was generating, "
+        f"{percent_of(generating_with_notice, generating, 0)}%."
     )
 
 
