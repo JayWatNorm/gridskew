@@ -288,6 +288,14 @@ the one starting at 22:30 UTC on 27 September 2026.
   REMIT views answer in time on a quiet server; the unedited output saved.
 - "Known" means published in REMIT at the half-hour's start, not that the
   generator knew. An association, not a cause.
+- **Population rows (added 30 November 2026, after the read).** The
+  population holds unit half-hours with a PN capture; those with a meter
+  reading and no PN capture have no row and are counted in Q3's coverage.
+- **Unit matching (added 30 November 2026, after the read).** A notice is
+  matched to a unit through the latest registry, not the one in force when
+  the notice was published.
+- **Classes (added 30 November 2026, after the read).** The classes can
+  also include `unclassified`, a notice with neither type; none occurred.
 
 ### Q6. How long after its written start is an outage notice first published?
 
@@ -312,8 +320,10 @@ the one starting at 22:30 UTC on 27 September 2026.
 - REMIT's "without delay" duty is not judged from this: the data cannot
   show when the participant knew. In Great Britain REMIT is assimilated law
   derived from Regulation (EU) 1227/2011, enforced by Ofgem. ACER's
-  one-hour guidance is EU guidance; it and Regulation 543/2013 Article 15
-  are context, not a compliance test.
+  one-hour guidance is EU guidance. Regulation 543/2013 Article 15, still
+  law in Great Britain with changes, requires unavailability of 100 MW or
+  more to be published within an hour. Neither is judged here: the data
+  cannot show when the participant knew.
 - "Dismissed" means dismissed as of the read, so the result cannot be
   regenerated exactly later.
 
@@ -499,6 +509,8 @@ the one starting at 22:30 UTC on 30 September 2026.
 - **Declared split.** Days with SO-flagged wind bids against days without.
 - **A proxy.** ABSVD and dynamic MEL/MIL are not used, so NESO's thresholds
   are not applied and no unit is called inaccurate.
+- **Capacity (added 30 November 2026, after the read).** The capacity is
+  the latest registry's, applied to every month.
 
 ### Q24. What share of each fuel group's instructed energy is flagged as a system action rather than energy balancing?
 
@@ -530,6 +542,11 @@ after that first look at the data.
   all of the acceptance volume between the later acceptance's level and
   the PN carries the later acceptance's flag. When the flags differ,
   this rule can change the reported share flagged as a system action.
+- **Acceptance volume (added 30 November 2026, after the read).** The
+  volume is measured against the PN. Settlement measures each acceptance
+  against the level of the one before, so the two agree where one
+  acceptance is in force and can differ where acceptances follow one
+  another.
 
 ### Q25. How fragmented are instructions to units typed other (mostly batteries) and pumped storage compared with thermal plant?
 
@@ -714,6 +731,8 @@ after a counts-only coverage check.
   changes 0.61, against 0.43). This is a measured alignment, not a
   documented convention. The result stands as read; no claim is made about
   how the alignment bears on it.
+- **Forecast ages (added 30 November 2026, after the read).** The forecast
+  ages are reported over the whole window, not by month.
 
 ### Q37. When NESO turns wind farms down, what does it turn up in the same half-hours?
 
