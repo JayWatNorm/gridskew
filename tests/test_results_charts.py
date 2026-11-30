@@ -2777,7 +2777,15 @@ STRATA_RESULT = "q28_reverse_strata_exploratory.csv"
 STRATA_ABOVE_ZERO = "a positive slope remains within the same time of day and month"
 STRATA_INCLUDES_ZERO = "no clear slope remains within the same time of day and month"
 STRATA_BELOW_ZERO = "the sign reverses within the same time of day and month"
-NUMBER_WORDS = {4: "four", 5: "five", 6: "six", 13: "thirteen", 17: "seventeen"}
+NUMBER_WORDS = {
+    2: "two",
+    4: "four",
+    5: "five",
+    6: "six",
+    13: "thirteen",
+    17: "seventeen",
+    19: "nineteen",
+}
 
 
 def strata_clause(low, high):
@@ -2908,9 +2916,18 @@ def test_q28s_strata_cut_states_its_saved_figures_and_its_fixed_clause():
         "count varies between draws. "
         f'<a href="results/{STRATA_RESULT}">Saved output</a></dd>' in block
     )
+    overall = [within, pooled]
+    reverse_slope = strata_row(
+        saved_output_rows("q28_reverse_exploratory.csv"), "3", "2"
+    )
+    assert reverse_slope["value"] == pooled["value"]
+    slopes_read = len(blocks) + len(months) + len(overall)
     assert (
         "a further look at a window already seen, published whatever it showed. "
-        f"{NUMBER_WORDS[len(blocks) + len(months)].capitalize()} slopes were read, "
+        f"{NUMBER_WORDS[slopes_read].capitalize()} slopes were read "
+        f"({NUMBER_WORDS[len(blocks)]} by time of day, "
+        f"{NUMBER_WORDS[len(months)]} by month and "
+        f"{NUMBER_WORDS[len(overall)]} overall), "
         "none corrected for reading many." in block
     )
     assert (
@@ -2997,13 +3014,13 @@ def item_row(rows, section, item):
     return found[0]
 
 
-def wind_planned_range(capacity_rows):
-    """The median wind unit's planned output, % of capacity, over Q23's
-    whole months, September 2025 to August 2026."""
+def median_planned_range(capacity_rows, fuel_group):
+    """The median unit's planned output in the fuel group, % of capacity, over
+    Q23's whole months, September 2025 to August 2026."""
     values = []
     for row in capacity_rows:
         whole_month = "2025-09-01" <= row["settlement_month"] <= "2026-08-01"
-        if row["fuel_group"] == "wind" and whole_month:
+        if row["fuel_group"] == fuel_group and whole_month:
             values.append(Decimal(row["median_unit_planned_pct_of_capacity"]))
     assert len(values) == 12
     return whole(min(values)), whole(max(values))
@@ -3054,7 +3071,8 @@ def test_each_scale_on_the_page_comes_from_its_context_count_or_output():
     )
     q5_unmetered = item_row(q5, "3", "cohort unit-periods: no_metered_value")
     q5_metered = item_row(q5, "3", "cohort unit-periods: determinable")
-    low, high = wind_planned_range(capacity)
+    low, high = median_planned_range(capacity, "wind")
+    gas_low, gas_high = median_planned_range(capacity, "gas_turbine")
     gas_units = saved_output_rows("q2_gas_units_revisions.csv")
     three_gas_units_mwh = Decimal(0)
     three_gas_units_own_mwh = Decimal(0)
@@ -3084,6 +3102,8 @@ def test_each_scale_on_the_page_comes_from_its_context_count_or_output():
         '(<a href="#national-demand">INDO</a>), '
         f"{int(all_demand['mean_demand_mwh_per_half_hour']):,} MWh a half-hour.",
         f"in every whole month, against a median plan of {low} to {high}% of capacity;",
+        f"by under 3.5%. The median gas unit planned {gas_low} to {gas_high}% of its "
+        "capacity, depending on the month.",
         f"16.4 TWh of under-delivery (about {percent_of(under_delivery, planned_total, 0)}% "
         "of the energy these units planned over almost the same dates)",
         f"Sep 2026; about "
@@ -3104,7 +3124,9 @@ def test_each_scale_on_the_page_comes_from_its_context_count_or_output():
         f"and 283,242 with a meter reading and no plan "
         f"({percent_of(int(metered['unit_periods']) - int(cohort['unit_periods']), metered['unit_periods'], 1)}%).",
         f"no meter reading ({percent_of(unmetered['half_hours'], int(uninstructed['half_hours']) + int(unmetered['half_hours']), 1)}% "
-        "of half-hours with no instruction).",
+        "of half-hours with no instruction); half-hours of individual units with "
+        "a meter reading and no plan, which cannot be judged (more or less than "
+        f"planned{details_link('Q3')} counts them).",
         f"no meter reading ({percent_of(q5_unmetered['unit_periods'], int(q5_metered['unit_periods']) + int(q5_unmetered['unit_periods']), 1)}%); ",
         f"on the same {int(all_demand['half_hours_with_demand']):,} half-hours, a context "
         "count.",
@@ -3418,8 +3440,9 @@ def test_the_findings_and_footer_take_their_figures_from_the_saved_outputs():
         f"<strong>{tenths(min(wind))} to {tenths(max(wind))}%</strong> of its "
         "capacity in every whole month; the median unit of every other type, by "
         f"under {other_limit}%.</p>",
-        f"the median unit of every other type, by under {other_limit}%. In "
-        "September 2026",
+        f"the median unit of every other type, by under {other_limit}%. The "
+        "median gas unit planned",
+        "of its capacity, depending on the month. In September 2026",
         "Over the same dates, misses in NESO's demand and wind forecasts have "
         f"rank correlations of only {hundredths(demand_rho)}{details_link('Q8')} "
         f"and {hundredths(wind_rho)}{details_link('Q30')} with the size of the "
@@ -3441,8 +3464,9 @@ def test_the_findings_and_footer_take_their_figures_from_the_saved_outputs():
         f"{whole((ratio - 1) * 100)}% larger than in the fifth with the smallest "
         f"(90% range {whole((ratio_low - 1) * 100)}% to "
         f"{whole((ratio_high - 1) * 100)}%).{details_link('Q28')} Over the same",
-        f"rank correlation of {hundredths(wind_rho)}, inside the ±0.2 written down "
-        "as expected before the read. The direction,",
+        f"rank correlation of {hundredths(wind_rho)}, inside the ±0.2 the query "
+        "was written to expect before the read. The direction came out slightly "
+        "the opposite of the one the query names",
         f"Results read between {earliest.day} {earliest:%B} and {read_day}, from "
         "GridSkew",
     ]
@@ -3526,8 +3550,8 @@ def test_q5s_nuclear_figures_come_from_its_saved_output():
     assert (
         f"<dd>Nuclear is {share_of_notices}% of the under-delivery that came with "
         f"a notice; without it, the share falls from {all_share}% to "
-        f"{share_without}%. Nuclear's 93% reflects standing notices of partial "
-        "derating, not outages the plan missed.</dd>" in fold_outs(page, "q5")
+        f"{share_without}%. Nuclear's 93% may reflect standing notices of partial "
+        "derating; that is not measured.</dd>" in fold_outs(page, "q5")
     )
     assert all_total == Decimal(item_row(q5, "1", "total")["positive_shortfall_mwh"])
 
@@ -3539,6 +3563,12 @@ def test_q5s_wind_and_outside_wind_figures_come_from_its_saved_output():
     outside_with_notice = all_with_notice - wind_with_notice
     outside_total = all_total - wind_total
     outside_share = percent_of(outside_with_notice, outside_total, 0)
+    nuclear_with_notice, nuclear_total = with_notice_and_total(
+        q5_rows(q5, "2", "nuclear")
+    )
+    beyond_with_notice = outside_with_notice - nuclear_with_notice
+    beyond_total = outside_total - nuclear_total
+    beyond_share = percent_of(beyond_with_notice, beyond_total, 0)
     by_group = saved_output_rows("q5_under_delivery_by_outage_notice.csv")
     wind_row = one_row(by_group, "fuel_group", "wind")
 
@@ -3551,7 +3581,7 @@ def test_q5s_wind_and_outside_wind_figures_come_from_its_saved_output():
         f"Wind is over half of all under-delivery ({twh(wind_total)} of "
         f"{twh(all_total)} TWh), and only about a tenth of wind's came with one; "
         "outside wind, "
-        f"{outside_share}% did."
+        f"{outside_share}% did, and outside wind and nuclear, {beyond_share}%."
     ) in without_asterisks(page)
     assert (
         f"<dd>Wind is {twh(wind_total)} of the {twh(all_total)} TWh of "
@@ -3560,13 +3590,17 @@ def test_q5s_wind_and_outside_wind_figures_come_from_its_saved_output():
         f"Outside wind, {outside_share}% did: the {twh(all_with_notice)} TWh that "
         f"came with a notice less wind's {twh(wind_with_notice)} TWh, "
         f"{twh(outside_with_notice)} TWh, over the {twh(all_total)} TWh less "
-        f"wind's {twh(wind_total)} TWh, {twh(outside_total)} TWh. Coal and "
+        f"wind's {twh(wind_total)} TWh, {twh(outside_total)} TWh. Outside wind "
+        f"and nuclear, {beyond_share}% did: "
+        f"{hundredths(beyond_with_notice / Decimal(1_000_000))} of "
+        f"{hundredths(beyond_total / Decimal(1_000_000))} TWh. Coal and "
         "interconnectors count outside wind.</dd>"
     ) in fold_outs(page, "q5")
     assert (
         f"Wind is over half of all under-delivery ({twh(wind_total)} of "
         f"{twh(all_total)} TWh), and only about a tenth of wind's came with one; "
-        f"outside wind, {outside_share}% did"
+        f"outside wind, {outside_share}% did, and outside wind and nuclear, "
+        f"{beyond_share}%"
     ) in flattened(readme)
 
 
@@ -3731,6 +3765,27 @@ def test_q25s_battery_shares_come_from_their_context_count():
         f"{percent_of(other_battery, other, 0)}% of its instructions."
     ) in page
     assert '<a href="results/context_q25_battery_named_units.csv">' in article
+
+
+def test_q25s_measure_says_its_share_counts_joined_instructions_not_energy():
+    q25 = saved_output_rows("q25_instruction_fragmentation_corrected.csv")
+    other = q5_rows(q25, "2", "other")
+    joined = one_row(other, "measure", Q25_JOINED)
+    on_its_own = one_row(other, "measure", Q25_ON_ITS_OWN)
+
+    assert joined["n"] == on_its_own["n"]
+    assert (
+        f"The {whole(joined['under_10_minutes_pct'])}% counts instructions, with "
+        "those that touch or overlap joined into one run; it is not a share of "
+        "energy, and counted on their own, before joining, "
+        f"{whole(on_its_own['under_10_minutes_pct'])}% of the other group's "
+        "instructions last under 10 minutes.</dd>"
+        in article_text(PAGE.read_text(encoding="utf-8"), "q25")
+    )
+
+
+Q25_JOINED = "2 continuous acceptance duration, BSC (acceptances)"
+Q25_ON_ITS_OWN = "1 dispatch granularity (acceptances)"
 
 
 def test_q25s_check_against_elexons_flag_comes_from_its_check_counts():
@@ -4496,7 +4551,9 @@ WIND_CLOCK = "1"
 ACTUAL_WHOLE = "2"
 ACTUAL_BY_SEASON = "3"
 ACTUAL_BY_MONTH = "4"
+FORECAST_AGAINST_ACTUAL = "5"
 SIGN_TEST = "6"
+TWO_HALF_HOURS_BEFORE = "-2"
 SAME_LABEL = "0"
 HALF_HOUR_AFTER = "1"
 READ_CARBON_RESULTS = ["Q8", "Q28", "Q29", "Q30"]
@@ -4712,6 +4769,28 @@ def test_the_carbon_alignment_limitation_comes_from_its_alignment_counts():
     )
 
 
+def test_the_forecast_alignment_sentence_comes_from_its_alignment_counts():
+    # Section 5's offset is the actual's label minus the forecast's: the
+    # forecast's steps fit best against the actual two half-hours earlier,
+    # the lowest offset the counts hold.
+    rows = alignment_rows()
+    forecast = by_offset(rows, FORECAST_AGAINST_ACTUAL, "all")
+    best = offset_with_highest(forecast, "step_correlation")
+    best_value, same_value = step_pair(
+        rows, FORECAST_AGAINST_ACTUAL, "all", best, SAME_LABEL
+    )
+    limitations = limitations_section(PAGE.read_text(encoding="utf-8"))
+
+    assert best == TWO_HALF_HOURS_BEFORE
+    assert min(forecast, key=int) == best
+    assert (
+        "The stored forecast's half-hourly changes fit the actual's best two "
+        f"half-hours earlier (a correlation of {best_value}, against {same_value} "
+        "at the same label), at the edge of the range checked." in limitations
+    )
+    assert "how its forecast lines up is not settled" not in limitations
+
+
 def test_the_page_credits_nesos_historic_generation_mix_under_its_licence():
     page = PAGE.read_text(encoding="utf-8")
 
@@ -4729,7 +4808,7 @@ def test_each_read_carbon_result_points_to_its_caveats_under_limitations():
     pointer = (
         "<dt>Caveats</dt>\n        <dd>"
         '<a href="#carbon-label-alignment">The half-hour alignment</a> and '
-        '<a href="#impossible-actual">the one impossible actual</a>: '
+        '<a href="#impossible-actual">the one actual of 0 g/kWh</a>: '
         "see Limitations.</dd>"
     )
     article_ids = []
@@ -4872,7 +4951,9 @@ def test_each_figure_added_to_an_answer_or_note_comes_from_its_saved_output():
         "mean under-delivery per unit half-hour "
         f"({tenths(earliest_mean)} MWh against {tenths(overall_mean)});",
         f"{unmapped} of {publications:,} outage publications that name no unit "
-        "that could be matched.",
+        "that could be matched; half-hours of individual units with a meter "
+        "reading and no plan, which cannot be judged (more or less than "
+        f"planned{details_link('Q3')} counts them).",
         "Coal (closed units) and interconnectors are not drawn; their "
         f"under-delivery, {hundredths(not_drawn_mwh / Decimal(1_000_000))} TWh, "
         "came with no notice",
@@ -5935,7 +6016,7 @@ def test_the_settlement_run_ages_are_the_measured_runs_in_months():
     expected = [
         "about one week (II), three weeks (SF), "
         f"{ages[0]}, {ages[1]}, {ages[2]} and {ages[3]} after the day for the "
-        "days studied here; for days from 1 October 2026 the final run comes at "
+        "days studied here; for days from 1 October 2026 the final run is due at "
         "about seven months.",
         f"the {r2_months}-month run (R2) to 29 April",
     ]
@@ -6152,7 +6233,12 @@ def test_q23_counts_idle_units_and_promises_no_further_version():
     q23 = flattened(register_section(questions, "Q23"))
 
     assert "left out and counted. Idle units count; their share is not reported." in q23
-    assert q23.endswith("are not applied and no unit is called inaccurate.")
+    assert (
+        "are not applied and no unit is called inaccurate. - **Capacity (added "
+        "30 November 2026, after the read).** The capacity is the latest "
+        "registry's, applied to every month." in q23
+    )
+    assert q23.endswith("applied to every month.")
     assert "ensitivity" not in q23
 
 
@@ -6179,9 +6265,11 @@ def test_remit_is_worded_as_law_in_great_britain_with_eu_guidance_as_context():
     )
     assert (
         "In Great Britain REMIT is assimilated law derived from Regulation (EU) "
-        "1227/2011, enforced by Ofgem. ACER's one-hour guidance is EU guidance; "
-        "it and Regulation 543/2013 Article 15 are context, not a compliance test."
-        in flattened(register_section(questions, "Q6"))
+        "1227/2011, enforced by Ofgem. ACER's one-hour guidance is EU guidance. "
+        "Regulation 543/2013 Article 15, still law in Great Britain with "
+        "changes, requires unavailability of 100 MW or more to be published "
+        "within an hour. Neither is judged here: the data cannot show when the "
+        "participant knew." in flattened(register_section(questions, "Q6"))
     )
 
 
@@ -6337,7 +6425,7 @@ def test_chart_reading_lines_give_scale_from_the_context_counts(written):
     assert "the mean carbon intensity was 125 g/kWh." in reading_line(
         written, "q29_error_by_month.vl.json"
     )
-    assert "wind planned 0.0 TWh over these dates and gas 12.4 TWh." in (
+    assert "wind planned about 0 TWh over these dates and gas 12.4 TWh." in (
         reading_line(written, "q12_instructed_share_by_fuel_group.vl.json")
     )
     assert "wind's under-delivery is about 13% of the energy it planned." in (
@@ -8432,7 +8520,10 @@ def test_the_wind_fold_out_says_where_the_sign_turns_and_what_cannot_be_said():
     assert (
         "<dt>What cannot be said</dt>\n        <dd>That under-delivery causes the "
         "higher actual. The comparison is of half-hours, not of an intervention; "
-        "weather, demand and imports move with a wind shortfall too.</dd>"
+        "weather, demand and imports move with a wind shortfall too. A wind "
+        "farm's shortfall against its own plan is not NESO's wind forecast miss, "
+        f"which wind and carbon misses{details_link('Q30')} measures, so the two "
+        "results measure different things.</dd>"
         in wind_article_fold_out("How I measured it")
     )
     assert "What cannot be said" not in in_view(page, "wind-shortfall")
@@ -8975,7 +9066,7 @@ def test_q37_leaves_nothing_out_in_its_saved_output():
     assert Q37_WIND_NOT_MEASURED not in bands
     assert (
         "<dd>Nothing: every instruction in the period had a plan to compare "
-        "with, a single ramp to read its level from and a flag value.</dd>"
+        "with, a ramp to read its level from and a flag value.</dd>"
         in fold_outs(PAGE.read_text(encoding="utf-8"), "q37")
     )
 
@@ -9084,8 +9175,8 @@ def test_q38s_answer_takes_its_shares_from_its_saved_output():
     assert all_months["units"] == "10"
     assert (
         answer_of(PAGE.read_text(encoding="utf-8"), "q38") == "<strong>About "
-        f"{whole(nuclear_share(all_months))}% of it; nearly all of the gap came "
-        "with a published outage notice.</strong> From "
+        f"{whole(nuclear_share(all_months))}% of it; {shares['any notice']}% of "
+        "the gap came with a published outage notice.</strong> From "
         f"{month_in_full(months[0]['settlement_month'])} to "
         f"{month_in_full(months[-1]['settlement_month'])} the ten nuclear units' "
         f"metered output was {whole(nuclear_share(all_months))}% of their "
@@ -9129,6 +9220,9 @@ def test_q38s_gap_while_not_generating_always_had_a_notice():
     by_both = nuclear_gap_by(rows, "gap_mwh", "both")
     shares, total = gap_shares(rows, "gap_mwh", 1)
 
+    generating = by_state["generating"]
+    generating_with_notice = generating - by_both[("none", "generating")]
+
     assert ("none", "not generating") not in by_both
     assert (
         by_both[("none", "generating")]
@@ -9139,8 +9233,48 @@ def test_q38s_gap_while_not_generating_always_had_a_notice():
         f"({twh(by_state['not generating'])} TWh) fell in half-hours when the "
         "unit was not generating, every one of them with a notice in force. The "
         f"{shares['none']}% with no notice was all in half-hours when the unit "
-        "was generating.</dd>" in fold_outs(PAGE.read_text(encoding="utf-8"), "q38")
+        "was generating. While generating, "
+        f"{percent_of(generating_with_notice, generating, 0)}% of the gap had a "
+        f"notice in force ({twh(generating_with_notice)} of {twh(generating)} "
+        "TWh).</dd>" in fold_outs(PAGE.read_text(encoding="utf-8"), "q38")
     )
+
+
+def test_q38s_gap_never_rested_on_notices_stating_no_unavailable_capacity():
+    # The query emits a section 4 row for any gap whose notices in force
+    # all state no unavailable capacity; the saved output holds none.
+    rows = saved_output_rows(Q38_OUTPUT)
+    items = set()
+    for row in section_rows(rows, "4"):
+        items.add(row["item"])
+
+    assert items == {"gap below registered capacity"}
+    assert (
+        "A small notice puts the whole of that half-hour's gap with its class. No "
+        "part of the gap fell in a half-hour whose notices in force all stated no "
+        "unavailable capacity.</dd>"
+        in fold_outs(PAGE.read_text(encoding="utf-8"), "q38")
+    )
+
+
+EDF_STATION_PAGES = {
+    "Heysham 1": "heysham-1",
+    "Heysham 2": "heysham-2",
+    "Hartlepool": "hartlepool",
+    "Torness": "torness",
+    "Sizewell B": "sizewell-b",
+}
+
+
+def edf_station_links():
+    """EDF's page for each of the five stations, linked by its name."""
+    links = []
+    for station, page in EDF_STATION_PAGES.items():
+        links.append(
+            f'<a href="https://www.edfenergy.com/energy/power-stations/{page}">'
+            f"{station}</a>"
+        )
+    return ", ".join(links)
 
 
 def test_q38s_second_gap_and_the_capacities_beside_it_come_from_their_sources():
@@ -9167,7 +9301,8 @@ def test_q38s_second_gap_and_the_capacities_beside_it_come_from_their_sources():
     )
     assert (
         f"<dd>The ten units are registered at {int(whole(registered_mw)):,} MW; EDF "
-        "gives the five stations' supply to the grid as 5,958 MW, and only one "
+        "gives the five stations' supply to the grid as 5,958 MW ("
+        f"{edf_station_links()}, as stated on 28 November 2026), and only one "
         "unit's highest half-hour reaches its registered figure. Part of the gap "
         "below registered capacity can therefore have no notice, so a second gap "
         "is measured below each unit's highest metered half-hour, or below its "

@@ -28,7 +28,8 @@ with its method, data window and saved output.
 - **Most under-delivery comes with no published outage.** About a quarter
   (24%, 22 August 2025 to 27 September 2026) came with one. Wind is over half
   of all under-delivery (9.3 of 16.4 TWh), and only about a tenth of wind's
-  came with one; outside wind, 42% did ([Q5](https://jaywatnorm.github.io/gridskew/#q5)).
+  came with one; outside wind, 42% did, and outside wind and nuclear, 27%
+  ([Q5](https://jaywatnorm.github.io/gridskew/#q5)).
 - **NESO flags almost all the energy its instructions move at wind farms as
   system actions**, possibly for network reasons: 97% over the settlement
   months August 2025 to September 2026 ([Q24](https://jaywatnorm.github.io/gridskew/#q24)).
@@ -64,8 +65,8 @@ forecast, not a day-ahead one.
    metered output (`B1610`) per unit and half-hour settlement period.
 2. **Compare them with carbon forecast errors.** Join those shortfalls to
    national carbon intensity forecast error for the same periods.
-3. **Explain them.** Test planned and unplanned outages (`REMIT`) and demand
-   forecast error as possible explanations.
+3. **Set them beside other things.** Planned and unplanned outages (`REMIT`)
+   and demand forecast error.
 
 The [methods](docs/research-questions.md#terms) call the shortfall NESO did not
 instruct *unexplained shortfall*; the results page calls its positive part
@@ -82,7 +83,8 @@ waiting for Elexon settlement data.
 
 ## The mechanism behind the question
 
-If planned generation fails, gas peakers may fill the gap at short notice.
+If planned generation fails, gas plant, mostly combined-cycle units already
+running, may fill the gap at short notice.
 Because gas is dirtier than much of what it replaces, two effects would follow:
 
 1. Actual carbon intensity should exceed the published forecast more often
@@ -153,6 +155,8 @@ collection started; missed revisions cannot be recovered.
 | **Elexon Insights, demand** | NESO's national demand forecast (`NDF`) and initial outturn (`INDO`), a one-off back-fill of a year |
 | **Elexon Insights, wind** | NESO's wind generation forecast (`WINDFOR`) and metered wind outturn (`FUELHH`), daily beside a year's back-fill |
 | **NESO Carbon Intensity API** | Half-hourly national carbon intensity forecasts and outturn |
+| **NESO Data Portal, historic generation mix** | Half-hourly carbon intensity and wind, a one-off download to check how the carbon API's half-hours line up |
+| **DESNZ Energy Trends, table 5.4** | Monthly nuclear electricity supplied, a check on metered nuclear output |
 
 The platform uses a medallion structure inside PostgreSQL:
 

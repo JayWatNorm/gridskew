@@ -605,7 +605,11 @@ Q29_DEMAND_READING = (
 Q3_SCALE = (
     "For scale, a wind unit's median plan is {median} MWh a half-hour (mean {mean})."
 )
-Q12_SCALE = "For scale, wind planned {wind} TWh over these dates and gas {gas} TWh."
+# Wind's planned energy is given whole: Q3 sums it over slightly fewer
+# half-hours, and to one decimal the two figures differ.
+Q12_SCALE = (
+    "For scale, wind planned about {wind} TWh over these dates and gas {gas} TWh."
+)
 Q5_SCALE = (
     "For scale, wind's under-delivery is about {share}% of the energy it planned."
 )
@@ -1350,10 +1354,10 @@ def context_plan(plan_rows, fuel_group):
     return matching_rows(plan_rows, "fuel_group", fuel_group)[0]
 
 
-def planned_twh(plan_rows, fuel_group):
-    """A fuel group's planned energy over Q3's dates, TWh, one decimal."""
+def planned_twh(plan_rows, fuel_group, places):
+    """A fuel group's planned energy over Q3's dates, TWh, at the places given."""
     mwh = Decimal(context_plan(plan_rows, fuel_group)["q3_abs_pn_mwh"])
-    return fixed(mwh / Decimal(1_000_000), 1)
+    return fixed(mwh / Decimal(1_000_000), places)
 
 
 def gap_from_plan_rows(q3_rows, plan_rows):
@@ -1672,7 +1676,8 @@ def write_q12_chart(rows, q3_rows, plan_rows, output):
     chart_rows = instructed_share_rows(rows)
     dates = output_date_range(q3_rows)
     scale = Q12_SCALE.format(
-        wind=planned_twh(plan_rows, "wind"), gas=planned_twh(plan_rows, "gas_turbine")
+        wind=planned_twh(plan_rows, "wind", 0),
+        gas=planned_twh(plan_rows, "gas_turbine", 1),
     )
     columns = list(chart_rows[0])
     csv_name = write_chart_csv(output, name, BMRS_ATTRIBUTION, columns, chart_rows)
