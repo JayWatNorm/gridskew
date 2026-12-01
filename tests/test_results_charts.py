@@ -3435,13 +3435,14 @@ def test_the_findings_and_footer_take_their_figures_from_the_saved_outputs():
     earliest = earliest_stated_read(PAGE.read_text(encoding="utf-8"))
 
     expected = [
-        f"the median wind farm's gap from plan was {tenths(min(wind))} to "
+        "the median wind farm's gap from plan (above or below) was "
+        f"{tenths(min(wind))} to "
         f"{tenths(max(wind))}% of its registered capacity in every whole month "
         "from September 2025 to August 2026. For every other type, the median "
         f"unit's gap was under {other_limit}%.",
         '<p class="answer"><strong>Wind has the largest gaps from plan.</strong> '
         "With no NESO instruction in force, the median wind farm's gap from plan "
-        f"is <strong>{tenths(min(wind))} to {tenths(max(wind))}%</strong> of its "
+        f"(above or below) is <strong>{tenths(min(wind))} to {tenths(max(wind))}%</strong> of its "
         "registered capacity in every whole month. For every other type, the "
         f"median unit's gap is under {other_limit}% of its registered "
         "capacity.</p>",
@@ -5450,7 +5451,8 @@ def test_q1s_answer_and_checks_come_from_its_verdict_output():
     assert phrases_missing_from(fold_outs(page, "q1"), expected) == []
     assert answer_of(page, "q1") == (
         "<strong>Up, over the window as a whole.</strong> The median change "
-        f"from first to final forecast was <strong>{median_drift} g/kWh</strong>, "
+        "from the first forecast, about two days ahead, to the final one was "
+        f"<strong>{median_drift} g/kWh</strong>, "
         "and nearly three in four of the changes that were not zero ("
         f"{share_as_percent(verdict['positive_share'])}) were upward. For scale, "
         "a day ahead the forecast was on average "
@@ -5872,7 +5874,8 @@ def test_the_archive_headline_reads_the_same_on_the_page_and_in_the_readme():
     earliest = earliest_day["earliest_half_hours"]
     rest = (
         f"Over {int(verdict['complete_half_hours']):,} half-hours from "
-        f"{ARCHIVE_WINDOW} the median change from first to final forecast was "
+        f"{ARCHIVE_WINDOW} the median change from the first forecast, about two "
+        "days ahead, to the final one was "
         f"{signed_without_trailing_zeros(verdict['median_drift'])} g/kWh. A day "
         f"ahead the forecast was on average {whole(day['bias'])} g/kWh too low "
         "against the actual (NESO's estimate), over "
@@ -7194,14 +7197,16 @@ VISIBLE_LIMITS = {
         "instruction replaced another; no location and no price is read.</p>"
     ),
     "q38": (
-        "<p>Nine of the ten units never reached their registered capacity in "
-        "these months, and a notice in force at the same time as a gap is not "
+        "<p>Over three-quarters of the gap is units that were not generating at "
+        "all, and nine of the ten units never reached their registered capacity "
+        "in these months; a notice in force at the same time as a gap is not "
         "shown to be its cause.</p>"
     ),
     "q25": (
-        "<p>This covers only units with a published fuel type; a joined run "
-        "counts back-to-back or overlapping instructions to one unit as one, and "
-        "the other group is mostly, not wholly, batteries.</p>"
+        "<p>This covers only units with a published fuel type. A joined run "
+        "links back-to-back or overlapping instructions for one unit, but each "
+        "instruction still counts separately; the other group is mostly, not "
+        "wholly, batteries.</p>"
     ),
     "q29": (
         "<p>The times rest on the API's half-hour labels, which may not match "
@@ -7215,7 +7220,7 @@ VISIBLE_LIMITS = {
         f"direction. Neither shows cause.{WIND_LINK}</p>"
     ),
     "wind-shortfall": (
-        "<p><strong>A pattern, not a cause, and not the same everywhere:"
+        "<p><strong>A pattern, not proof of cause, and not the same everywhere:"
         "</strong> where the least wind was planned, more under-delivery went "
         "with a cleaner grid (−30.4). With nothing held fixed the figure is "
         "−23.7: windy half-hours are both clean and prone to large "
@@ -7761,7 +7766,8 @@ def test_q3s_answer_gives_the_direction_then_each_groups_energy_against_plan():
     assert answer_of(PAGE.read_text(encoding="utf-8"), "q3") == (
         "<strong>Most groups are below plan in the typical unit half-hour."
         "</strong> Added up over the whole period, only gas leans the other way: "
-        "its summed metered energy, counting power drawn as positive, is about "
+        "its summed metered energy, with power a unit draws added in as "
+        "positive, is about "
         f"{whole_percent(gas)}% above summed planned energy. On the same measure "
         f"wind is {whole_percent(wind)}% below, hydro {whole_percent(hydro)}% "
         "below, and nuclear and bioenergy each about "
@@ -8475,8 +8481,9 @@ def test_the_wind_article_says_what_the_forecast_did_and_that_it_is_a_pattern():
     )
 
     assert (
-        f"<p>The stored forecast moved almost as much ({forecast}; {forecast_low} "
-        f"to {forecast_high}), so its miss moved by only about {miss} ({miss_low} "
+        "<p>In that comparison, each extra GW of wind under-delivery goes with a "
+        f"stored forecast {forecast} g/kWh higher (90% range {forecast_low} to "
+        f"{forecast_high}), and with a miss only {miss} g/kWh higher ({miss_low} "
         f"to {miss_high}). That does not show the forecast saw the "
         "under-delivery coming: NESO does not say when the stored forecast is "
         "made."
@@ -8489,7 +8496,7 @@ def test_the_wind_article_says_what_the_forecast_did_and_that_it_is_a_pattern():
     )
     assert "where checked" not in shown
     assert (
-        "<p><strong>A pattern, not a cause, and not the same everywhere:"
+        "<p><strong>A pattern, not proof of cause, and not the same everywhere:"
         "</strong> where the least wind was planned, more under-delivery went "
         f"with a cleaner grid ({least}). With nothing held fixed the figure is "
         f"{plain}: windy half-hours are both clean and prone to large "
@@ -9254,15 +9261,31 @@ def test_q38s_answer_takes_its_shares_from_its_saved_output():
         "the rest fell under an outage notice.</strong> From "
         f"{month_in_full(months[0]['settlement_month'])} to "
         f"{month_in_full(months[-1]['settlement_month'])} the ten nuclear units "
-        f"produced {whole(nuclear_share(all_months))}% of their registered "
-        "capacity, the most each is registered as able to produce and not what "
-        f"it planned: from {whole(nuclear_share(lowest))}% in "
-        f"{month_in_full(lowest['settlement_month'])} to "
-        f"{whole(nuclear_share(highest))}% in "
-        f"{month_in_full(highest['settlement_month'])}. Of the gap between "
-        f"registered capacity and output, {shares['any notice']}% fell in "
-        "half-hours when an outage notice was in force for that unit "
-        f"({shares['planned']}% planned, {shares['unplanned']}% unplanned)."
+        f"produced {whole(nuclear_share(all_months))}% of the energy they would "
+        "have produced running at their registered capacity throughout, which "
+        "is the most each is registered as able to produce and not what it "
+        "planned; by month the share ranged from "
+        f"{whole(nuclear_share(lowest))}% "
+        f"({month_in_full(lowest['settlement_month'])}, the lowest) to "
+        f"{whole(nuclear_share(highest))}% "
+        f"({month_in_full(highest['settlement_month'])}). Of the gap between "
+        f"that benchmark and their output, {shares['any notice']}% fell in "
+        "half-hours when an outage notice was in force for the unit."
+    )
+    # "The lowest" holds at full precision: no other month is as low, though
+    # another can round to the same whole percent.
+    others = [month for month in months if month is not lowest]
+    assert nuclear_share(lowest) < min(nuclear_share(month) for month in others)
+
+
+def test_q38s_limit_line_says_over_three_quarters_of_the_gap_was_not_generating():
+    rows = saved_output_rows(Q38_OUTPUT)
+    by_state = nuclear_gap_by(rows, "gap_mwh", "output_state")
+    _shares, total = gap_shares(rows, "gap_mwh", 1)
+
+    assert by_state["not generating"] / total > Decimal("0.75")
+    assert VISIBLE_LIMITS["q38"].startswith(
+        "<p>Over three-quarters of the gap is units that were not generating"
     )
 
 
@@ -9375,7 +9398,7 @@ def test_q38s_second_gap_and_the_capacities_beside_it_come_from_their_sources():
     assert reaching == ["HEYM28"]
     assert len(units) - len(reaching) == 9
     assert (
-        "Nine of the ten units never reached their registered capacity"
+        "nine of the ten units never reached their registered capacity"
         in (VISIBLE_LIMITS["q38"])
     )
     assert "EDF gives the five stations' supply to the grid as 5,958 MW in all" in (
@@ -9642,7 +9665,8 @@ def test_q38s_method_entry_states_what_had_been_read_and_links_its_files():
     assert answer_of(PAGE.read_text(encoding="utf-8"), "q25") == (
         "<strong>Yes: a far larger share of their instructions are short."
         f'</strong> About one in {other_one_in} instructions to the "other" '
-        "group (mostly batteries) belongs to a joined run lasting under 10 "
+        "group (mostly batteries) belongs to a joined run of back-to-back or "
+        "overlapping instructions lasting under 10 "
         f"minutes (<strong>{whole(short['other'])}%</strong>), and one in "
         f"{pumped_one_in} to pumped storage. For gas it is about 1 in "
         f"{nearest_ten(100 / short['gas_turbine'])}, and less for hydro, "
