@@ -25,10 +25,11 @@ with its method, data window and saved output.
   force, the median wind farm missed its plan by 6.3 to 8.0% of its capacity
   in every whole month from September 2025 to August 2026; the median unit of
   every other type, by under 3.5% ([Q23](https://jaywatnorm.github.io/gridskew/#q23)).
-- **Most under-delivery comes with no published outage.** About a quarter
-  (24%, 22 August 2025 to 27 September 2026) came with one. Wind is over half
-  of all under-delivery (9.3 of 16.4 TWh), and only about a tenth of wind's
-  came with one; outside wind, 42% did, and outside wind and nuclear, 27%
+- **Most under-delivery (output below what was planned or instructed) has no
+  outage notice.** About a quarter (24%, 22 August 2025 to 27 September 2026)
+  had one. Wind is over half of all under-delivery (9.3 of 16.4 TWh), and only
+  about a tenth of wind's had one; for all other units together 42% did, and
+  for all units except wind and nuclear 27%
   ([Q5](https://jaywatnorm.github.io/gridskew/#q5)).
 - **NESO flags almost all the energy its instructions move at wind farms as
   system actions**, possibly for network reasons: 97% over the settlement
@@ -48,11 +49,11 @@ with its method, data window and saved output.
   [Q8](https://jaywatnorm.github.io/gridskew/#q8), [Q30](https://jaywatnorm.github.io/gridskew/#q30)).
 - **The median carbon forecast revision was upward.**
   Over 2,910 half-hours from 19 August to 12 November 2026 the median change
-  from first to final forecast was +19 g/kWh, and a day ahead the forecast
-  ran on average 21 g/kWh below NESO's outturn estimate (2,864 half-hours).
-  On the 365 earliest of those half-hours (19 August to 4 September) it ran
-  above the outturn instead, and on average fell between a day ahead and its
-  final version
+  from first to final forecast was +19 g/kWh. A day ahead the forecast was on
+  average 21 g/kWh too low against the actual (NESO's estimate), over 2,864
+  half-hours. On the 365 earliest of those half-hours (19 August to 4
+  September) it was too high on balance instead, and on average fell between a
+  day ahead and its final version
   ([Q1](https://jaywatnorm.github.io/gridskew/#q1), [Q10](https://jaywatnorm.github.io/gridskew/#q10)).
 
 The carbon forecast set against under-delivery, demand and wind is the stored
