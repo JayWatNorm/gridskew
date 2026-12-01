@@ -269,19 +269,19 @@
 <header>
   <h1>GridSkew results</h1>
   <p class="lede">Do Britain's power stations deliver what they plan, and does it matter for the carbon forecast?</p>
-  <p>Each unit in the Balancing Mechanism tells NESO, the grid operator, how much it plans to produce in every half-hour. NESO balances the grid by asking units to produce more or less than they planned; its instructions are public. I compare those plans with metered output from August 2025 to September 2026, using public Elexon and NESO data; NESO's instructions, and nuclear output against registered capacity, are analysed to October 2026, and each answer gives its own dates. I also look at whether half-hours in which units miss their own plans are also half-hours in which NESO's carbon forecast misses by more. NESO builds its forecast from its own demand, wind and solar forecasts, not from those plans, so any link is indirect.</p>
+  <p>Each generator, battery or other unit in the Balancing Mechanism, the market NESO (the grid operator) uses to balance the grid, tells NESO how much it plans to produce in every half-hour. NESO asks units to produce more or less than planned, and its instructions are public. I compare the plans with metered output from August 2025 to September 2026, using public data from NESO and Elexon, which runs the market's settlement. NESO's instructions, and nuclear output against registered capacity, are analysed to October 2026, and each answer gives its own dates. I also ask whether NESO's carbon forecast is further off in half-hours when units fall further short of their plans. NESO builds that forecast from its own demand, wind and solar forecasts, not from the plans, so any link is indirect.</p>
 
   <section aria-labelledby="found-title">
     <h2 id="found-title">What I found</h2>
     <ul class="findings">
-      <li><strong>Wind strays furthest from its own plan.</strong> With no NESO instruction in force, the median wind farm missed its plan by 6.3 to 8.0% of its capacity in every whole month from September 2025 to August 2026; the median unit of every other type, by under 3.5%.<a class="ref" href="#q23" aria-label="Details, Q23">*</a></li>
-      <li><strong>Most under-delivery comes with no published outage.</strong> About a quarter (24%, 22 Aug 2025 – 27 Sep 2026) came with one. Wind is over half of all under-delivery (9.3 of 16.4 TWh), and only about a tenth of wind's came with one; outside wind, 42% did, and outside wind and nuclear, 27%.<a class="ref" href="#q5" aria-label="Details, Q5">*</a></li>
+      <li><strong>Wind strays furthest from its own plan.</strong> With no NESO instruction in force, the median wind farm's gap from plan (above or below) was 6.3 to 8.0% of its registered capacity in every whole month from September 2025 to August 2026. For every other type, the median unit's gap was under 3.5%.<a class="ref" href="#q23" aria-label="Details, Q23">*</a></li>
+      <li><strong>Most under-delivery (output below what was planned or instructed) has no outage notice.</strong> About a quarter (24%, 22 Aug 2025 – 27 Sep 2026) had one. Wind is over half of all under-delivery (9.3 of 16.4 TWh), and only about a tenth of wind's had one; for all other units together 42% did, and for all units except wind and nuclear 27%.<a class="ref" href="#q5" aria-label="Details, Q5">*</a></li>
       <li><strong>NESO flags almost all the energy its instructions move at wind farms as system actions, possibly for network reasons:</strong> 97% (settlement months Aug 2025 – Sep 2026).<a class="ref" href="#q24" aria-label="Details, Q24">*</a></li>
       <li><strong>In half-hours when NESO turns wind down, gas is most of what it turns up.</strong> In the 66% of half-hours with wind turned down as a system action (Aug 2025 – Oct 2026), gas was 85% of the energy turned up, 2.4 GW on average; in the others it was 90%, at 0.8 GW.<a class="ref" href="#q37" aria-label="Details, Q37">*</a></li>
       <li><strong>The carbon forecast's misses only slightly track under-delivery, and barely track misses in NESO's demand and wind forecasts.</strong> In the fifth of half-hours with the biggest carbon misses (22 Aug 2025 – 16 Aug 2026), under-delivery was only 5% larger than in the fifth with the smallest (90% range 3% to 8%).<a class="ref" href="#q28" aria-label="Details, Q28">*</a> Over the same dates, misses in NESO's demand and wind forecasts have rank correlations of only 0.04<a class="ref" href="#q8" aria-label="Details, Q8">*</a> and 0.01<a class="ref" href="#q30" aria-label="Details, Q30">*</a> with the size of the carbon miss.</li>
-      <li><strong>The median carbon forecast revision was upward.</strong> Over 2,910 half-hours from 19 August to 12 November 2026 the median change from first to final forecast was +19 g/kWh,<a class="ref" href="#q1" aria-label="Details, Q1">*</a> and a day ahead the forecast ran on average 21 g/kWh below NESO's outturn estimate (2,864 half-hours). On the 365 earliest of those half-hours (19 August to 4 September) it ran above the outturn instead, and on average fell between a day ahead and its final version.<a class="ref" href="#q10" aria-label="Details, Q10">*</a></li>
+      <li><strong>The median carbon forecast revision was upward.</strong> Over 2,910 half-hours from 19 August to 12 November 2026 the median change from the first forecast, about two days ahead, to the final one was +19 g/kWh.<a class="ref" href="#q1" aria-label="Details, Q1">*</a> A day ahead the forecast was on average 21 g/kWh too low against the actual (NESO's estimate), over 2,864 half-hours. On the 365 earliest of those half-hours (19 August to 4 September) it was too high on balance instead, and on average fell between a day ahead and its final version.<a class="ref" href="#q10" aria-label="Details, Q10">*</a></li>
     </ul>
-    <p class="caveat">The carbon forecast set against under-delivery, demand and wind is the stored forecast (see the words below), not a day-ahead forecast. No result sets under-delivery, demand or wind against the forecasts in GridSkew's own archive, where the timing is known. Carbon actuals and forecasts are paired at the API's labels as published.</p>
+    <p class="caveat">The results that compare the carbon forecast with under-delivery, demand or wind use the <a href="#stored-forecast">stored forecast</a>: the one version NESO keeps for each past half-hour, made at a time NESO does not state. None of them uses GridSkew's own archive, which records when each version was seen. Each carbon actual and forecast is matched to the half-hour named on it in NESO's data feed.</p>
     <p>"How I measured it", under each answer, gives the measure, the numbers and the dates.</p>
   </section>
 
@@ -297,20 +297,36 @@
         <dd>NESO asking a unit to produce more or less than its plan, by accepting the unit's offer or bid. Elexon publishes each one.</dd>
       </div>
       <div>
+        <dt>System action</dt>
+        <dd>An instruction NESO flags as possibly for network reasons, such as relieving a bottleneck, rather than for balancing supply and demand.</dd>
+      </div>
+      <div>
         <dt>Metered output (B1610)</dt>
         <dd>What a unit actually produced in each half-hour, from Elexon's settlement data.</dd>
       </div>
       <div>
         <dt>Settlement runs</dt>
-        <dd>Elexon's later recalculations of metered output with more meter data: about one week (II), three weeks (SF), two months (R1), four months (R2), seven months (R3) and 14 months (RF) after the day for the days studied here; for days from 1 October 2026 a final run at about seven months is proposed. Each result uses the latest run held at its read.</dd>
+        <dd>Elexon's later recalculations of metered output with more meter data; each later run replaces the earlier figures. For the days studied here the runs come about one week (II), three weeks (SF), two months (R1), four months (R2), seven months (R3) and 14 months (RF) after the day; for days from 1 October 2026 a final run at about seven months is proposed. Each result uses the latest run held when it was read.</dd>
+      </div>
+      <div>
+        <dt>Settlement month</dt>
+        <dd>A calendar month of Elexon's settlement days, each running from midnight to midnight UK time.</dd>
       </div>
       <div>
         <dt>Under-delivery (not instructed)</dt>
-        <dd>How much less a unit exported, or how much more it imported, than expected: its plan, or NESO's instructed level while an instruction applied. For a generating unit, this usually means it produced less than it should have. On this page, "under-delivery" always means this.</dd>
+        <dd>How much less a unit exported, or how much more it imported, than expected: its plan, or NESO's instructed level while an instruction applied. For a generating unit, this usually means it produced less than its plan or instructed level. On this page, "under-delivery" always means this.</dd>
+      </div>
+      <div>
+        <dt>Outage notice</dt>
+        <dd>A notice a market participant publishes under REMIT, the energy-market transparency rules, saying a unit's generating capacity is or will be reduced. There are planned and unplanned notices, and each gives the start time the participant wrote in it.</dd>
       </div>
       <div>
         <dt>BM unit (unit)</dt>
-        <dd>A generator, battery, pumped-storage station, interconnector link or supplier's customer account in the Balancing Mechanism. The answer on settlement revisions<a class="ref" href="#q2" aria-label="Details, Q2">*</a> covers every unit, suppliers' customer accounts included; what is turned up with wind turned down<a class="ref" href="#q37" aria-label="Details, Q37">*</a> covers every unit NESO instructed; the other questions cover units with a published fuel type: not the whole grid, and some are closed or idle. Some of those are registered by suppliers or virtual lead parties: about 5% of the half-hours behind more or less than planned<a class="ref" href="#q3" aria-label="Details, Q3">*</a>, the instructed share<a class="ref" href="#q12" aria-label="Details, Q12">*</a> and published outages<a class="ref" href="#q5" aria-label="Details, Q5">*</a>, and 4% behind following the plan<a class="ref" href="#q23" aria-label="Details, Q23">*</a>. Their metered figures are settlement allocations, not a station's meter (<a href="results/context_cohort_unit_types.csv">unit types at each read</a>).</dd>
+        <dd>A generator, battery, pumped-storage station, interconnector link or supplier's customer account in the Balancing Mechanism. Settlement revisions<a class="ref" href="#q2" aria-label="Details, Q2">*</a> covers every unit, suppliers' customer accounts included, and what is turned up with wind turned down<a class="ref" href="#q37" aria-label="Details, Q37">*</a> covers every unit NESO instructed. Every other result on units covers only units with a published fuel type: not the whole grid, and some are closed or idle. Some of those are registered by suppliers or virtual lead parties, whose metered figures are settlement allocations, not a station's meter; Limitations give their share.</dd>
+      </div>
+      <div>
+        <dt>Registered capacity</dt>
+        <dd>The most a unit is registered as able to produce, from Elexon's register of units. It is not the unit's plan.</dd>
       </div>
       <div>
         <dt>Transmission-connected and embedded</dt>
@@ -322,7 +338,7 @@
       </div>
       <div>
         <dt>Carbon forecast and its miss</dt>
-        <dd>NESO's forecast of grams of CO2 per kWh for each half-hour. The miss is NESO's estimate of the actual minus the forecast: positive means dirtier than forecast.</dd>
+        <dd>NESO's forecast of grams of CO2 per kWh for each half-hour. The miss is the actual (NESO's estimate) minus the forecast: positive means dirtier than forecast.</dd>
       </div>
       <div>
         <dt id="national-demand">National demand (INDO)</dt>
@@ -330,7 +346,7 @@
       </div>
       <div>
         <dt id="stored-forecast">Stored forecast</dt>
-        <dd>The one carbon forecast NESO's API keeps for each past half-hour; NESO does not document when it is made. Where GridSkew's archive overlaps it (17 August to 10 September 2026), it matched a late poll of the archive, in a check whose output is not published; after 10 September 2026, half the stored values match none of the archive's polls.</dd>
+        <dd>The one carbon forecast NESO's API keeps for each past half-hour. NESO does not document when it is made. Where GridSkew's archive overlaps it (17 August to 10 September 2026), it matched a late poll of the archive, in a check whose output is not published. After 10 September 2026, half the stored values match none of the archive's polls.</dd>
       </div>
       <div>
         <dt>Rank correlation</dt>
@@ -356,14 +372,14 @@
         <ul>
           <li><a href="#q23">With no instruction from NESO, how closely does a unit follow its own plan?</a></li>
           <li><a href="#q3">Does each fuel group usually produce more or less than it planned?</a></li>
-          <li><a href="#q12">How much of the gap between plan and meter comes from NESO's instructions?</a></li>
+          <li><a href="#q12">How large are instructed changes compared with changes NESO did not instruct?</a></li>
         </ul>
       </li>
-      <li><a href="#outages">When units fall short, was an outage published?</a>
+      <li><a href="#outages">Outage notices</a>
         <ul>
-          <li><a href="#q5">When units under-delivered, had an outage already been published?</a></li>
-          <li><a href="#q6">How soon after the start time written in an outage notice does it appear?</a></li>
-          <li><a href="#q38">What share of registered nuclear capacity did metered output reach each month, and how much of the gap below it coincided with a published outage notice?</a></li>
+          <li><a href="#q5">When units under-delivered, had an outage notice already been published?</a></li>
+          <li><a href="#q6">How long after its stated start time is an outage notice published?</a></li>
+          <li><a href="#q38">How much did Britain's nuclear units produce compared with running at their registered capacity, and was the rest under an outage notice?</a></li>
         </ul>
       </li>
       <li><a href="#instructions">How does NESO steer units?</a>
@@ -388,7 +404,7 @@
           <li><a href="#q10">How far off is the carbon forecast a day, four hours and half an hour ahead?</a></li>
         </ul>
       </li>
-      <li><a href="#data-quality">Can the metered data be trusted?</a>
+      <li><a href="#data-quality">How much do meter figures change?</a>
         <ul>
           <li><a href="#q2">How much do metered figures change when Elexon recalculates settlement with later meter data?</a></li>
         </ul>
@@ -404,7 +420,7 @@
 
   <article id="q23">
     <h3>With no instruction from NESO, how closely does a unit follow its own plan?</h3>
-    <p class="answer"><strong>Wind strays most.</strong> With no NESO instruction in force, the median wind farm missed its plan by <strong>6.3 to 8.0%</strong> of its capacity in every whole month; the median unit of every other type, by under 3.5%.</p>
+    <p class="answer"><strong>Wind has the largest gaps from plan.</strong> With no NESO instruction in force, the median wind farm's gap from plan (above or below) is <strong>6.3 to 8.0%</strong> of its registered capacity in every whole month. For every other type, the median unit's gap is under 3.5% of its registered capacity.</p>
     <figure>
       <div class="chart" id="q23-typical-chart">
         <img src="results/q23_typical_gap_by_fuel_group.png" alt="With no NESO instruction, wind farms stray furthest from their plans" loading="lazy">
@@ -423,13 +439,13 @@
       <summary>How I measured it</summary>
       <dl>
         <dt>Result</dt>
-        <dd>Only half-hours with no NESO instruction count. From September 2025 to August 2026, the median wind farm missed its plan by 6.3 to 8.0% of its capacity in every whole month, against a median plan of 18 to 43% of capacity; the median unit of every other type, by under 3.5%. The median gas unit planned 1 to 23% of its capacity, depending on the month. In September 2026, on early meter data, wind and bioenergy rose above their whole-month range; this is provisional and not explained.</dd>
+        <dd>Only half-hours with no NESO instruction count. From September 2025 to August 2026, the median wind farm's gap from plan was 6.3 to 8.0% of its registered capacity in every whole month, against a median plan of 18 to 43% of capacity; for every other type, the median unit's gap was under 3.5%. The median gas unit planned 1 to 23% of its capacity, depending on the month. In September 2026, on early meter data, wind and bioenergy rose above their whole-month range; this is provisional and not explained.</dd>
         <dt>Charts</dt>
         <dd>The pale line on the first chart shows only for groups of 20 units or more. Coal (closed units) is left out of both charts.</dd>
         <dt>Measure</dt>
         <dd>Only half-hours in which no instruction applied to the unit count, so the unit was expected to follow its own plan. For each unit and month, I add up the sizes of the gaps between plan and meter and divide by what the unit could make at full registered capacity in those half-hours. I report the median unit and the 90th percentile for each fuel group and month.</dd>
         <dt>Not NESO's measure</dt>
-        <dd>NESO's plan-accuracy measure also counts services NESO buys outside the balancing mechanism and each unit's declared limits; this one does not, and it uses the registered capacity at the read. So no unit is called inaccurate, and NESO's thresholds do not apply.</dd>
+        <dd>NESO's plan-accuracy measure also counts services NESO buys outside the Balancing Mechanism and each unit's declared limits; this one does not, and it uses the registered capacity at the read. So no unit is called inaccurate, and NESO's thresholds do not apply.</dd>
         <dt>Data</dt>
         <dd>22 August 2025 to 30 September 2026, with data to 30 September 2026 22:30 UTC. Read 15 October 2026, 20:05 UTC.</dd>
         <dt>Settlement runs held</dt>
@@ -441,7 +457,7 @@
         <dt>Left out</dt>
         <dd>Interconnectors; 18 units with no positive registered capacity (4 coal, 3 gas, 4 nuclear, 6 other, 1 wind); 237,653 half-hours of individual units with no instruction and no meter reading (3.0% of half-hours with no instruction); half-hours of individual units with a meter reading and no plan, which cannot be judged (more or less than planned<a class="ref" href="#q3" aria-label="Details, Q3">*</a> counts them).</dd>
         <dt>Wind instructions flagged as system actions</dt>
-        <dd>Over the whole window, the median wind farm missed by 7.8% of capacity on days when NESO asked at least one wind farm to cut output and flagged it as a system action, and by 4.5% on days without (363 and 42 days): an association, not a cause.</dd>
+        <dd>Over the whole window, the median wind farm's gap from plan was 7.8% of capacity on days when NESO asked at least one wind farm to cut output and flagged it as a system action, and 4.5% on days without (363 and 42 days): an association, not a cause.</dd>
         <dt>Method</dt>
         <dd>Recorded 12 October 2026; interconnectors were left out the same day, before the read. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md#q23-how-close-to-their-pns-do-units-run-when-not-instructed">Full method</a> · query <code>q23_pn_accuracy_proxy.sql</code> · <a href="results/q23_pn_accuracy_proxy.csv">saved output</a> · chart data: <a href="results/q23_typical_gap_by_fuel_group.csv">median</a>, <a href="results/q23_monthly_gap_by_fuel_group.csv">month by month</a></dd>
       </dl>
@@ -450,12 +466,12 @@
 
   <article id="q3">
     <h3>Does each fuel group usually produce more or less than it planned?</h3>
-    <p class="answer"><strong>Below plan in the typical half-hour, for most groups.</strong> Added up over the whole period, the totals can lean the other way: the energy metered at gas units came to about 19% more than planned, while wind units came to 15% less and hydro units 19% less. Nuclear and bioenergy units each came to about 3% less.</p>
+    <p class="answer"><strong>Most groups are below plan in the typical unit half-hour.</strong> Added up over the whole period, only gas leans the other way: its summed metered energy, with power a unit draws added in as positive, is about 19% above summed planned energy. On the same measure wind is 15% below, hydro 19% below, and nuclear and bioenergy each about 3% below.</p>
     <figure>
       <div class="chart" id="q3-energy-chart">
         <img src="results/q3_energy_against_plan_by_fuel_group.png" alt="Each fuel group's metered energy against the energy it planned" loading="lazy">
       </div>
-      <figcaption>6,701,932 half-hours of individual units in five fuel groups, 22 Aug 2025 – 26 Sep 2026; gas's and nuclear's figures are approximate. Source: Elexon BMRS.</figcaption>
+      <figcaption>6,701,932 half-hours of individual units in five fuel groups, 22 Aug 2025 – 26 Sep 2026; gas's and nuclear's figures are approximate, as power a unit draws counts as energy produced. Source: Elexon BMRS.</figcaption>
     </figure>
     <p>These totals include half-hours when NESO told units to change output, such as asking wind farms to cut back; instructions make up most of gas's and hydro's gaps<a class="ref" href="#q12" aria-label="Details, Q12">*</a> and none of nuclear's. So each percentage mixes NESO's instructions with units straying from their own plans.</p>
     <div class="sub" id="q22">
@@ -480,21 +496,21 @@
         <dt>Chart</dt>
         <dd>22 August 2025 to 26 September 2026, on the latest settlement run held. Coal (closed units) is left out; interconnectors are links whose metered figure is an allocation against a plan that is zero in 97% of half-hours. <a href="results/context_plan_per_unit_half_hour.csv">Context data</a></dd>
         <dt>Measure</dt>
-        <dd>For every unit and half-hour with both a plan and a meter reading, I take plan minus meter, so positive means it produced less. I report the median and the quartiles for each fuel group. The median is signed: it shows direction, not distance. A 2 MW unit and a 1 GW unit count the same, and half-hours with an instruction are included. This is not NESO's plan-accuracy measure (see Q23).</dd>
+        <dd>For every unit and half-hour with both a plan and a meter reading, I take plan minus meter, so positive means it produced less. I report the median and the quartiles for each fuel group. The median is signed: it shows direction, not distance. A 2 MW unit and a 1 GW unit count the same, and half-hours with an instruction are included. This is not NESO's plan-accuracy measure (see following the plan<a class="ref" href="#q23" aria-label="Details, Q23">*</a>).</dd>
         <dt>Energy against plan</dt>
-        <dd>Context from the same saved output, not the measure set in advance. For each group I add up the size of every unit's metered energy, half-hour by half-hour, and the size of its planned energy, over the same half-hours as the medians, and give the first as a percentage above or below the second, to the nearest whole percent: wind 80.5 against 94.9 TWh, gas 77.6 against 65.4, nuclear 35.3 against 36.5, bioenergy 21.8 against 22.3, hydro 2.6 against 3.2. Sizes are added whatever their direction, so power a unit draws while idle counts as energy produced. The outage answer<a class="ref" href="#q5" aria-label="Details, Q5">*</a>, whose half-hours run one day longer, counts 0.8 TWh drawn by gas units when nothing was expected of them; taken off rather than added, gas comes to about 16% above plan, not 19%, and nuclear about 4% below, not 3%. A group's gap is its instructed part plus the rest, and the rest can be no larger than its summed size in the instructed-share answer<a class="ref" href="#q12" aria-label="Details, Q12">*</a>: so instructions account for more than half of gas's excess and at least three-quarters of hydro's shortfall, and for wind the same sums leave it open, from none of the shortfall to nine-tenths of it. Pumped storage, the other group (mostly batteries) and interconnectors take power in as well as send it out, so for them a ratio of sizes does not show more or less produced; they are left out, as is coal, which has no plan.</dd>
+        <dd>Context from the same saved output, not the measure set in advance. For each group I add up the size of every unit's metered energy, half-hour by half-hour, and the size of its planned energy, over the same half-hours as the medians, and give the first as a percentage above or below the second, to the nearest whole percent: wind 80.5 against 94.9 TWh, gas 77.6 against 65.4, nuclear 35.3 against 36.5, bioenergy 21.8 against 22.3, hydro 2.6 against 3.2. Metered and planned energy count as positive whichever way they flow, so power a unit draws while idle counts as energy produced. The outage answer<a class="ref" href="#q5" aria-label="Details, Q5">*</a>, whose half-hours run one day longer, counts 0.8 TWh drawn by gas units when nothing was expected of them; taken off rather than added, gas comes to about 16% above plan, not 19%, and nuclear about 4% below, not 3%. Each group's gap is the instructed part plus the rest, and the rest is at most its summed size in the instructed share<a class="ref" href="#q12" aria-label="Details, Q12">*</a>. On that bound, instructions are more than half of gas's excess over plan and at least three-quarters of hydro's gap below plan. For wind the bound allows anything from none of its gap below plan to nine-tenths of it. Pumped storage, the other group (mostly batteries) and interconnectors take power in as well as send it out, so for them a ratio of sizes does not show more or less produced; they are left out, as is coal, which has no plan.</dd>
         <dt>Data</dt>
         <dd>8,653,046 half-hours of individual units, 22 August 2025 to 26 September 2026. The meter figure is the latest settlement run held at the read, which moves with the date. Read 11 October 2026.</dd>
         <dt>Left out</dt>
         <dd>583,913 half-hours of individual units with a plan and no meter reading (6.3%), and 283,242 with a meter reading and no plan (3.2%).</dd>
         <dt>Method</dt>
         <dd>Recorded before the read. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md#q3-is-metered-output-usually-above-or-below-the-notified-position-pn-by-fuel-group">Full method</a> · query <code>q3_metered_vs_notified.sql</code> · saved outputs: <a href="results/q3_metered_vs_notified.csv">figures</a>, <a href="results/q3_coverage.csv">coverage</a> · chart data: <a href="results/q3_gap_from_plan_by_fuel_group.csv">typical half-hour</a>, <a href="results/q3_energy_against_plan_by_fuel_group.csv">energy against plan</a></dd>
-        <dt>Q22, one week</dt>
-        <dd>I took each fuel group's median gap for 10 to 16 August 2026, first on one-week data, then on two-month data. The picture changes if the groups' order, or the sign of any median gap, changes. No group's median gap changed sign or order, and the biggest change was 0.03 MWh per unit per half-hour (bioenergy, 10–16 Aug 2026): its median gap moved from 0.78 to 0.75 MWh. The test cannot see large corrections at single stations: in the same week, <a href="#q2">Q2</a> finds large revisions at three gas units between the three-week and two-month runs. This answer covers only that week, the last before a change in the one-week run: gas units read exactly zero on it, and not zero on a later run, in 172 unit half-hours that week and in 1,002 to 2,514 in each week from 17 August to 27 September 2026 (<a href="results/context_ii_zero_readings.csv">zero readings by week</a>). Recorded 9 October 2026; read 11 October 2026. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md#q22-did-later-meter-data-change-one-weeks-fuel-group-picture">Full method</a> · <a href="results/q22_first_against_latest_run.sql">query as run</a> · <a href="results/q22_first_against_latest_run.csv">saved output</a></dd>
+        <dt>One week on later meter data</dt>
+        <dd>I took each fuel group's median gap for 10 to 16 August 2026, first on one-week data, then on two-month data. The picture changes if the groups' order, or the sign of any median gap, changes. No group's median gap changed sign or order, and the biggest change was 0.03 MWh per unit per half-hour (bioenergy, 10–16 Aug 2026): its median gap moved from 0.78 to 0.75 MWh. The test cannot see large corrections at single stations: in the same week, settlement revisions<a class="ref" href="#q2" aria-label="Details, Q2">*</a> finds large revisions at three gas units between the three-week and two-month runs. This answer covers only that week, the last before a change in the one-week run: gas units read exactly zero on it, and not zero on a later run, in 172 unit half-hours that week and in 1,002 to 2,514 in each week from 17 August to 27 September 2026 (<a href="results/context_ii_zero_readings.csv">zero readings by week</a>). Recorded 9 October 2026; read 11 October 2026. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md#q22-did-later-meter-data-change-one-weeks-fuel-group-picture">Full method</a> · <a href="results/q22_first_against_latest_run.sql">query as run</a> · <a href="results/q22_first_against_latest_run.csv">saved output</a></dd>
       </dl>
       <div class="table-wrap">
         <table>
-          <caption class="note">Q22: median of plan minus meter, MWh per unit per half-hour, 10 to 16 August 2026</caption>
+          <caption class="note">One week on later meter data: median of plan minus meter, MWh per unit per half-hour, 10 to 16 August 2026</caption>
           <thead><tr><th>Fuel group</th><th>Half-hours, all units</th><th>One-week data</th><th>Two-month data</th></tr></thead>
           <tbody>
             <tr><td>Nuclear</td><td>4,704</td><td>1.304</td><td>1.304</td></tr>
@@ -513,28 +529,28 @@
   </article>
 
   <article id="q12">
-    <h3>How much of the gap between plan and meter comes from NESO's instructions?</h3>
-    <p class="answer"><strong>Most of it for gas, hydro and pumped storage</strong>: <strong>83 to 91%</strong>, and 58% for the other group. For wind (44%) and bioenergy (37%), the part NESO did not instruct is larger.</p>
+    <h3>How large are instructed changes compared with changes NESO did not instruct?</h3>
+    <p class="answer"><strong>Instructions are 83 to 91% of the combined size of the two parts for gas, hydro and pumped storage, and 58% for the "other" group (mostly batteries).</strong> For wind (44%) and bioenergy (37%), the part NESO did not instruct is the larger.</p>
     <figure>
       <div class="chart" id="q12-chart">
         <img src="results/q12_instructed_share_by_fuel_group.png" alt="Instructions are most of the gap for gas, hydro, pumped storage and the other group, under half for wind and bioenergy" loading="lazy">
       </div>
       <figcaption>8,653,046 half-hours of individual units, 22 Aug 2025 – 26 Sep 2026. Source: Elexon BMRS.</figcaption>
     </figure>
-    <p>The part not instructed is not all the unit's doing: it holds services NESO buys outside the balancing mechanism, and can hold wind forecast error and estimated meter readings.</p>
+    <p>The part not instructed is not all the unit's doing: it includes services NESO buys outside the Balancing Mechanism, and can include wind forecast error and estimated meter readings.</p>
     <details class="method">
       <summary>How I measured it</summary>
       <dl>
         <dt>Result</dt>
-        <dd>Most of it for gas, hydro and pumped storage (22 Aug 2025 – 26 Sep 2026): 83 to 91%, counting the instructed and the not-instructed part each by its size, and 58% for the other group. For wind (44%) and bioenergy (37%), the part NESO did not instruct is larger. NESO never instructed a nuclear unit in those dates.</dd>
+        <dd>Instructions are 83 to 91% of the combined size of the two parts for gas, hydro and pumped storage (22 Aug 2025 – 26 Sep 2026), counting the instructed and the not-instructed part each by its size, and 58% for the other group. For wind (44%) and bioenergy (37%), the part NESO did not instruct is the larger. NESO never instructed a nuclear unit in those dates.</dd>
         <dt>Chart</dt>
         <dd>22 August 2025 to 26 September 2026. Interconnectors (never instructed) and coal (closed units) are left out.</dd>
         <dt>Measure</dt>
-        <dd>I split each half-hour's gap between plan and meter into the part NESO instructed and the part it did not. Per fuel group, I give the instructed part's size as a share of both parts' sizes added together. The parts can point opposite ways, so this is not a share of each half-hour's own gap.</dd>
+        <dd>I split each half-hour's gap between plan and meter into the part NESO instructed and the part it did not. Per fuel group, I give the instructed part's size as a share of both parts' sizes added together. The parts can point opposite ways, so this is not a share of each half-hour's own gap. The two parts' sizes are added separately, ignoring direction, so opposite changes can cancel in the actual gap.</dd>
         <dt>The part not instructed</dt>
-        <dd>It holds services NESO buys outside the balancing mechanism, which are not counted here, and can hold wind forecast error and estimated meter readings; this split does not show which.</dd>
+        <dd>It holds services NESO buys outside the Balancing Mechanism, which are not counted here, and can hold wind forecast error and estimated meter readings; this split does not show which.</dd>
         <dt>Data</dt>
-        <dd>The same 8,653,046 half-hours of individual units as Q3. Read 11 October 2026, with overlapping instructions ordered by time, then number; Elexon's settlement orders them by number. The two orders differ for 32 of 3,620,900 instructions.</dd>
+        <dd>The same 8,653,046 half-hours of individual units as more or less than planned<a class="ref" href="#q3" aria-label="Details, Q3">*</a>. Read 11 October 2026, with overlapping instructions ordered by time, then number; Elexon's settlement orders them by number. The two orders differ for 32 of 3,620,900 instructions.</dd>
         <dt>Method</dt>
         <dd>Restated 11 October 2026, before the read. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md#q12-how-much-of-the-deviation-from-pn-was-instructed-boalf-rather-than-unexplained">Full method</a> · query <code>q12_instructed_vs_residual.sql</code> · <a href="results/q12_instructed_vs_residual.csv">saved output</a> · <a href="results/q12_instructed_share_by_fuel_group.csv">chart data</a></dd>
       </dl>
@@ -543,11 +559,11 @@
 </section>
 
 <section id="outages" aria-labelledby="outages-title">
-  <h2 id="outages-title">When units fall short, was an outage published?</h2>
+  <h2 id="outages-title">Outage notices</h2>
 
   <article id="q5">
-    <h3>When units under-delivered, had an outage already been published?</h3>
-    <p class="answer"><strong>Mostly not.</strong> About a quarter (<strong>24%</strong>) of under-delivery came with a published outage; for wind, the largest part, only about a tenth did.</p>
+    <h3>When units under-delivered, had an outage notice already been published?</h3>
+    <p class="answer"><strong>Most under-delivery has no outage notice.</strong> About a quarter (<strong>24%</strong>) of under-delivery had one; for wind, the largest part, only about a tenth did.</p>
     <figure>
       <div class="chart" id="q5-chart">
         <img src="results/q5_under_delivery_by_outage_notice.png" alt="All units: 24% of under-delivery came with a published outage" loading="lazy">
@@ -559,9 +575,9 @@
       <summary>More on nuclear, the newest days and units drawing power</summary>
       <dl>
         <dt>Result</dt>
-        <dd>Mostly not. About a quarter (24%) of under-delivery (22 Aug 2025 – 27 Sep 2026) came with a published outage; for wind, the largest part, only about a tenth did.</dd>
+        <dd>Most under-delivery has no outage notice. About a quarter (24%) of under-delivery (22 Aug 2025 – 27 Sep 2026) had one; for wind, the largest part, only about a tenth did.</dd>
         <dt>Wind and the rest</dt>
-        <dd>Wind is 9.3 of the 16.4 TWh of under-delivery, and 0.9 TWh of wind's (9.6%) came with a published outage. Outside wind, 42% did: the 3.9 TWh that came with a notice less wind's 0.9 TWh, 3.0 TWh, over the 16.4 TWh less wind's 9.3 TWh, 7.1 TWh. Outside wind and nuclear, 27% did: 1.45 of 5.44 TWh. Coal and interconnectors count outside wind.</dd>
+        <dd>Wind is 9.3 of the 16.4 TWh of under-delivery, and 0.9 TWh of wind's (9.6%) had an outage notice. Outside wind, 42% did: 3.0 of 7.1 TWh (all units' 3.9 TWh with a notice less wind's 0.9, over all units' 16.4 TWh less wind's 9.3). Outside wind and nuclear, 27% did: 1.45 of 5.44 TWh. Coal and interconnectors count outside wind.</dd>
         <dt>Nuclear</dt>
         <dd>Nuclear is 39% of the under-delivery that came with a notice; without it, the share falls from 24% to 16%. Nuclear's 93% may reflect standing notices of partial derating; that is not measured.</dd>
         <dt>The newest 19 days</dt>
@@ -576,7 +592,7 @@
       <summary>How I measured it</summary>
       <dl>
         <dt>Measure</dt>
-        <dd>A unit's half-hour counts as "outage published" if an outage notice for that unit, of any size, was live when the half-hour began and its outage overlapped any part of the half-hour. These notices of reduced generating capacity are public under REMIT, the energy-market transparency rules. I add up under-delivery in those half-hours and in the rest. "Published" means published, not that the generator knew: an association, not a cause.</dd>
+        <dd>A unit's half-hour counts as having an outage notice if an outage notice for that unit, of any size, was live when the half-hour began and its outage overlapped any part of the half-hour. These notices of reduced generating capacity are public under REMIT, the energy-market transparency rules. I add up under-delivery in those half-hours and in the rest. "Published" means published, not that the generator knew: an association, not a cause.</dd>
         <dt>Data</dt>
         <dd>8,675,654 half-hours of individual units, 22 August 2025 to 27 September 2026, with 16.4 TWh of under-delivery (about 7% of the energy these units planned over almost the same dates): planned 12.0%, unplanned 11.2%, both 0.4%, none 76.4%. Read 12 October 2026, with data to 27 September 2026 22:30 UTC.</dd>
         <dt>Left out</dt>
@@ -588,22 +604,22 @@
   </article>
 
   <article id="q6">
-    <h3>How soon after the start time written in an outage notice does it appear?</h3>
-    <p class="answer"><strong>Around the written start, for unplanned notices.</strong> About half appear before it and half after; <strong>9 in 10</strong> are out by 30 minutes after it. The median planned notice appears about 23 hours before its written start.</p>
+    <h3>How long after its stated start time is an outage notice published?</h3>
+    <p class="answer"><strong>Most unplanned notices appear near the start time stated in the notice.</strong> About half appear before it and half after; <strong>9 in 10</strong> are out by 30 minutes after it. The median planned notice appears about 23 hours before its stated start.</p>
     <div class="tiles">
       <div class="tile">
         <p class="label">Unplanned (11,811 notices)</p>
         <p class="value">about 1 min</p>
-        <p class="detail">median, after the written start; 9 in 10 by 30 min after</p>
+        <p class="detail">median, after the stated start; 9 in 10 by 30 min after</p>
       </div>
       <div class="tile">
         <p class="label">Planned (8,545 notices)</p>
         <p class="value">about 23 h</p>
-        <p class="detail">median, before the written start</p>
+        <p class="detail">median, before the stated start</p>
       </div>
     </div>
     <p class="note">20,368 notices first published from 1 Nov 2024 to 12 Oct 2026. Source: Elexon's feed of outage notices.</p>
-    <p>The written start is often a round time, so this is not the time from failure to notice.</p>
+    <p>The stated start is often a round time, so this is not the time from failure to notice.</p>
     <details class="method">
       <summary>How I measured it</summary>
       <dl>
@@ -624,34 +640,38 @@
   </article>
 
   <article id="q38">
-    <h3>What share of registered nuclear capacity did metered output reach each month, and how much of the gap below it coincided with a published outage notice?</h3>
-    <p class="answer"><strong>About 58% of it; 94% of the gap came with a published outage notice.</strong> From September 2025 to October 2026 the ten nuclear units' metered output was 58% of their registered capacity, between 46% (June 2026) and 80% (April 2026) by month. Of the gap below capacity, 94% fell in half-hours when a notice was in force for the unit (50.5% planned, 43.4% unplanned); of the gap while the unit was generating, 73%.</p>
+    <h3>How much did Britain's nuclear units produce compared with running at their registered capacity, and was the rest under an outage notice?</h3>
+    <p class="answer"><strong>58%, and 94% of the rest fell under an outage notice.</strong> From September 2025 to October 2026 the ten nuclear units produced 58% of the energy they would have produced running at their registered capacity throughout, which is the most each is registered as able to produce and not what it planned; by month the share ranged from 46% (June 2026, the lowest) to 80% (April 2026). Of the gap between that benchmark and their output, 94% fell in half-hours when an outage notice was in force for the unit.</p>
     <figure>
       <div class="chart" id="q38-chart">
         <img src="results/q38_output_and_gap_by_month.png" alt="Nuclear output and the gap below Elexon registry capacity, by month" loading="lazy">
       </div>
       <figcaption>Settlement months Sep 2025 – Oct 2026, the ten nuclear units. Source: Elexon BMRS and REMIT.</figcaption>
     </figure>
-    <p>In these months nine of the ten units' highest half-hours are below their registered capacity, and a notice and a gap going together in time is not a cause.</p>
+    <p>Over three-quarters of the gap is units that were not generating at all, and nine of the ten units never reached their registered capacity in these months; a notice in force at the same time as a gap is not shown to be its cause.</p>
     <details class="method">
       <summary>How I measured it</summary>
       <dl>
         <dt>Result</dt>
-        <dd>The ten units metered 38.1 TWh; their registered capacity, held for every half-hour, comes to 65.5 TWh (settlement months Sep 2025 – Oct 2026), so output is 58% of it; by month from 46% (June 2026) to 80% (April 2026). The gap below capacity is 27.5 TWh: 50.5% of it in half-hours with a planned notice in force for the unit, 43.4% with an unplanned notice and 6.1% with none. No half-hour had both kinds of notice.</dd>
-        <dt>Not generating</dt>
-        <dd>77% of the gap (21.3 TWh) fell in half-hours when the unit was not generating, every one of them with a notice in force. The 6.1% with no notice was all in half-hours when the unit was generating. While generating, 73% of the gap had a notice in force (4.5 of 6.2 TWh).</dd>
+        <dd>The ten units metered 38.1 TWh; their registered capacity, held for every half-hour, comes to 65.5 TWh (settlement months Sep 2025 – Oct 2026), so output is 58% of it; by month from 46% (June 2026) to 80% (April 2026).</dd>
+        <dt>Yardstick</dt>
+        <dd>Registered capacity is the most each unit is registered as able to generate in Elexon's register: 6,410 MW for the ten units. It is not what a unit planned or promised: during an outage a unit's plan can be zero, so a measure against plans cannot see the outage. EDF gives the five stations' supply to the grid as 5,958 MW (<a href="https://www.edfenergy.com/energy/power-stations/heysham-1">Heysham 1</a>, <a href="https://www.edfenergy.com/energy/power-stations/heysham-2">Heysham 2</a>, <a href="https://www.edfenergy.com/energy/power-stations/hartlepool">Hartlepool</a>, <a href="https://www.edfenergy.com/energy/power-stations/torness">Torness</a>, <a href="https://www.edfenergy.com/energy/power-stations/sizewell-b">Sizewell B</a>, as stated on 28 November 2026). In these months only one unit's highest half-hour reaches its registered figure.</dd>
+        <dt>The gap</dt>
+        <dd>The gap is registered capacity minus metered output: 27.5 TWh. 50.5% of it fell in half-hours with a planned notice in force for the unit, 43.4% with an unplanned notice and 6.1% with none. No half-hour had both kinds of notice.</dd>
+        <dt>Generating or not</dt>
+        <dd>77% of the gap (21.3 TWh) fell in half-hours when the unit was not generating, and every one of those half-hours had a notice in force. The other 6.2 TWh fell while generating; 73% of that (4.5 TWh) had a notice. All of the 6.1% with no notice fell while generating.</dd>
         <dt>Against each unit's highest output</dt>
-        <dd>The ten units are registered at 6,410 MW; EDF gives the five stations' supply to the grid as 5,958 MW (<a href="https://www.edfenergy.com/energy/power-stations/heysham-1">Heysham 1</a>, <a href="https://www.edfenergy.com/energy/power-stations/heysham-2">Heysham 2</a>, <a href="https://www.edfenergy.com/energy/power-stations/hartlepool">Hartlepool</a>, <a href="https://www.edfenergy.com/energy/power-stations/torness">Torness</a>, <a href="https://www.edfenergy.com/energy/power-stations/sizewell-b">Sizewell B</a>, as stated on 28 November 2026), and only one unit's highest half-hour reaches its registered figure. Part of the gap below registered capacity can therefore have no notice, so a second gap is measured below each unit's highest metered half-hour, or below its registered capacity where that is lower: 24.7 TWh, 50.6% of it with a planned notice, 46.5% with an unplanned notice and 2.9% with none.</dd>
+        <dd>Nine units stay below their registered figure, so part of the gap below it can carry no notice. A second gap is therefore measured below each unit's own highest metered half-hour in these months: 24.7 TWh, 50.6% of it with a planned notice, 46.5% with an unplanned notice and 2.9% with none.</dd>
         <dt>By unit</dt>
         <dd>Output as a share of registered capacity, by station: Hartlepool HRTL-1 30% and HRTL-2 38%; Heysham 1 HEYM11 61% and HEYM12 38%; Heysham 2 HEYM27 56% and HEYM28 60%; Sizewell B SIZB-1 76% and SIZB-2 78%; Torness TORN-1 74% and TORN-2 65%. Sizewell B's two units are the two turbine-generators of its one reactor.</dd>
         <dt>Beside published outages</dt>
-        <dd>Published outages<a class="ref" href="#q5" aria-label="Details, Q5">*</a> measures under-delivery against each unit's plan; for nuclear, 93% of it came with a notice (22 August 2025 to 27 September 2026). This measures the gap below registered capacity instead, so an outage during which a unit's plan is zero, which that measure cannot see, is counted here. The two shares measure different things over different dates; their closeness is not a check of one on the other.</dd>
+        <dd>Published outages<a class="ref" href="#q5" aria-label="Details, Q5">*</a> measures under-delivery against each unit's plan. For nuclear, 93% of that came with a notice (22 August 2025 to 27 September 2026). This result counts outages during which the plan is zero, which that measure cannot see. The two shares measure different things over different dates, so their closeness checks neither.</dd>
         <dt>Check against DESNZ</dt>
         <dd>The output is between 1.2% below and 5.0% above DESNZ's figure in each of the thirteen months from September 2025 to September 2026, and 1.6% above it over them (34.7 against 34.2 TWh). DESNZ's figure is nuclear electricity supplied, net, by the United Kingdom's major power producers (<a href="https://www.gov.uk/government/statistics/electricity-section-5-energy-trends">Energy Trends table 5.4</a>, September 2026 provisional); a comparison, not an adjustment. <a href="results/context_q38_desnz_monthly_nuclear.csv">Comparison by month</a></dd>
         <dt>Chart</dt>
         <dd>Settlement months Sep 2025 – Oct 2026, from the first complete month of metered values held. Each bar is the month's registered capacity: the output, then the gap with a planned, an unplanned or no notice, generating and not generating together.</dd>
         <dt>Measure</dt>
-        <dd>For each unit and half-hour, capacity is half the unit's generation capacity in Elexon's latest registry, in MWh; output is the latest settlement run's metered energy, counted as zero where it is negative (0.27 TWh drawn in all); the gap is capacity minus output, counted as zero where output is above capacity. A half-hour's gap goes with a planned or an unplanned notice when an outage notice for the unit, of any size, was in force when the half-hour began and its event overlapped the half-hour, as for published outages<a class="ref" href="#q5" aria-label="Details, Q5">*</a>. A small notice puts the whole of that half-hour's gap with its class. No part of the gap fell in a half-hour whose notices in force all stated no unavailable capacity.</dd>
+        <dd>For each unit and half-hour, capacity is half the unit's generation capacity in Elexon's latest registry, in MWh; output is the latest settlement run's metered energy, counted as zero where it is negative (0.27 TWh drawn in all); the gap is capacity minus output, counted as zero where output is above capacity. The second gap is measured below each unit's highest metered half-hour, or below its registered capacity where that is lower. A half-hour's gap goes with a planned or an unplanned notice when an outage notice for the unit, of any size, was in force when the half-hour began and its event overlapped the half-hour, as for published outages<a class="ref" href="#q5" aria-label="Details, Q5">*</a>. A small notice puts the whole of that half-hour's gap with its class. No part of the gap fell in a half-hour whose notices in force all stated no unavailable capacity.</dd>
         <dt>Left out</dt>
         <dd>Nothing: each of the ten units has all 20,450 half-hours from 1 September 2025 to 31 October 2026, and no output was above registered capacity. Of the six other nuclear units in the registry, the four at Dungeness B and Hinkley Point B have metered rows with no output, and the two at Hunterston B have no metered rows in these months. Of the 204,500 unit half-hours, 3,860 come from the one-week run, 49,440 from the three-week run, 35,520 from the two-month run, 47,980 from the four-month run, 66,260 from the seven-month run and 1,440 from the 14-month run.</dd>
         <dt>Limits</dt>
@@ -670,7 +690,7 @@
 
   <article id="q24">
     <h3>How much of the energy NESO's instructions move does it flag as system actions?</h3>
-    <p class="answer"><strong>Almost all of it for wind: 97%.</strong> The flag marks an instruction as possibly for network reasons, such as relieving a bottleneck, rather than balancing supply and demand. Hydro 93%, pumped storage 70%, gas 35%, the other group (mostly batteries) 31%, bioenergy 24%.</p>
+    <p class="answer"><strong>97% of the energy moved by instructions at wind farms carries NESO's system-action flag.</strong> The flag marks an instruction as possibly for network reasons, such as relieving a bottleneck, rather than balancing supply and demand. Hydro 93%, pumped storage 70%, gas 35%, the "other" group (mostly batteries) 31%, bioenergy 24%.</p>
     <figure>
       <div class="chart" id="q24-chart">
         <img src="results/q24_flagged_share_by_fuel_group.png" alt="NESO flags almost all the energy its instructions move at wind farms as system actions" loading="lazy">
@@ -686,7 +706,7 @@
         <dt>Chart</dt>
         <dd>Settlement months Aug 2025 – Sep 2026; the first is a part month, from 22 August 2025. Units with a published fuel type only: in the count of short instructions<a class="ref" href="#q25" aria-label="Details, Q25">*</a> they carry 42.5% of all instructions by number (1,495,345 of 3,516,590). Coal and nuclear units had none.</dd>
         <dt>Measure</dt>
-        <dd>For every minute an instruction is in force, I add how far its instructed level is from the plan, in MWh: the energy the instruction moved. I report the share carrying NESO's system flag, which marks an instruction as a system action, possibly for network reasons. The flag is NESO's real-time classification, not constraint volume, and later corrections to it are not read. For the minutes when a later instruction replaces an earlier one, the full difference between the later instructed level and the plan uses the later instruction's flag. When the flags differ, this rule can change the reported share flagged as a system action.</dd>
+        <dd>For every minute an instruction is in force, I add how far its instructed level is from the plan, in MWh: the energy the instruction moved. I report the share carrying NESO's system flag, which marks an instruction as a system action, possibly for network reasons. The flag is NESO's real-time classification, not constraint volume, and later corrections to it are not read. When a new instruction replaces an earlier one, the whole difference from plan for those minutes takes the new instruction's flag. When the flags differ, this rule can change the reported share flagged as a system action.</dd>
         <dt>Also in the data</dt>
         <dd>The level-energy share, the measure first written down: the same share on the energy at the instructed level, not its difference from the plan.</dd>
         <dt>Data</dt>
@@ -699,14 +719,14 @@
 
   <article id="q37">
     <h3>When NESO turns wind farms down, what does it turn up?</h3>
-    <p class="answer"><strong>Mostly gas, and on average more gas the more wind is turned down in the same half-hour.</strong> NESO turned wind down as a system action in 66% of half-hours, and by 1 GW or more in 45%. Where wind is turned down as a system action, gas is 85% of the energy turned up, 2.4 GW on average; elsewhere, gas is still 90% of it, but 0.8 GW.</p>
+    <p class="answer"><strong>Mostly gas, and on average more gas the more wind is turned down in the same half-hour.</strong> NESO turned wind down as a system action in 66% of half-hours, and by 1 GW or more in 45%. Where wind is turned down as a system action, gas is 85% of the energy turned up, 2.4 GW on average; in half-hours without wind turned down as a system action, gas is still 90% of it, but 0.8 GW.</p>
     <figure>
       <div class="chart" id="q37-chart">
         <img src="results/q37_turn_up_by_wind_turn_down_band.png" alt="On average, the more wind NESO turns down in a half-hour, the more gas it turns up in it" loading="lazy">
       </div>
       <figcaption>Settlement months Aug 2025 – Oct 2026, every unit NESO instructed. Source: Elexon BMRS.</figcaption>
     </figure>
-    <p>Where wind is turned down as a system action, NESO turned up 14.5 TWh more gas than it turned down: about 6 million tonnes of CO2 at the 394 g per kWh NESO uses for combined-cycle gas. That is not what would have been saved had the wind run.</p>
+    <p>Where wind is turned down as a system action, NESO turned up 14.5 TWh more gas than it turned down: about 6 million tonnes of CO2 at the 394 g/kWh NESO uses for combined-cycle gas. That is not what would have been saved had the wind run.</p>
     <p>This shows what NESO did in the same half-hours, not that one instruction replaced another; no location and no price is read.</p>
     <details class="method">
       <summary>How I measured it</summary>
@@ -714,7 +734,7 @@
         <dt>Result</dt>
         <dd>NESO turned down 14.9 TWh at wind farms as system actions (settlement months Aug 2025 – Oct 2026), 14% of the energy the wind farms planned; by month from 9% (August 2026) to 22% (September 2026). Of 20,928 half-hours, 13,873 have such a turn-down (66%), 12,580 one of 100 MW or more (60%) and 9,322 one of 1 GW or more (45%). In the 13,873, NESO turned up 19.4 TWh, 16.4 TWh of it at gas units (85%). In the 7,055 with none, it turned up 3.1 TWh, 2.8 TWh of it at gas units (90%). By band, gas averages 0.8 GW with no wind turned down as a system action and 3.3 GW at 2 GW or more, while its share of the energy turned up falls from 90% to 84%.</dd>
         <dt>Carbon</dt>
-        <dd>In the 13,873 half-hours with wind turned down as a system action, NESO turned gas units up by 16.4 TWh and down by 1.9 TWh: 14.5 TWh more gas, beside the 14.9 TWh of wind turned down. The two figures being close does not show one replacing the other: no instruction here is linked to another, and the 16.4 TWh is all the gas turned up in those half-hours, for any reason. At 394 g of CO2 per kWh, the rate <a href="https://www.neso.energy/data-portal/national-carbon-intensity-forecast/national_carbon_intensity_forecast_methodology">NESO's carbon intensity method</a> uses for combined-cycle gas, that is 5.7 million tonnes of CO2, or 6.5 million without taking off the gas turned down. The rate counts CO2 from generation only and is an average over Great Britain's plants that rests on 2017 fuel emission factors. The gas group includes open-cycle units, whose rate is 651 g, and the output does not split them; a unit held at part load also emits more per kWh. So the rate is more likely low than high for this gas. This is the CO2 of the gas NESO turned up in the same half-hours, not what would have been saved had the wind run: in the 7,055 half-hours with no wind turned down as a system action, NESO still turned up 1.2 TWh more gas than it turned down. Gas a unit had already planned to burn is not counted. Added 27 November 2026, after the read, from the saved output; no new data was read.</dd>
+        <dd>In the 13,873 half-hours with wind turned down as a system action, NESO turned gas units up by 16.4 TWh and down by 1.9 TWh: 14.5 TWh more gas, beside the 14.9 TWh of wind turned down. The two figures being close does not show one replacing the other: no instruction here is linked to another, and the 16.4 TWh is all the gas turned up in those half-hours, for any reason. At 394 g of CO2 per kWh, the rate <a href="https://www.neso.energy/data-portal/national-carbon-intensity-forecast/national_carbon_intensity_forecast_methodology">NESO's carbon intensity method</a> uses for combined-cycle gas, that is 5.7 million tonnes of CO2, or 6.5 million without taking off the gas turned down. The rate counts CO2 from generation only and is an average over Great Britain's plants that rests on 2017 fuel emission factors. The gas group includes open-cycle units, whose rate is 651 g/kWh, and the output does not split them; a unit held at part load also emits more per kWh. So the rate is more likely low than high for this gas. This is the CO2 of the gas NESO turned up in the same half-hours, not what would have been saved had the wind run: in the 7,055 half-hours with no wind turned down as a system action, NESO still turned up 1.2 TWh more gas than it turned down. Gas a unit had already planned to burn is not counted. Added 27 November 2026, after the read, from the saved output; no new data was read.</dd>
         <dt>Chart</dt>
         <dd>Settlement months Aug 2025 – Oct 2026; the first is a part month, from 22 August 2025. Each half-hour is placed by the wind NESO turned down in it as a system action; a half-hour's energy in MWh times two is its average power in MW. Everything else is bioenergy, hydro, pumped storage, wind, the other group and units with no published fuel type.</dd>
         <dt>Measure</dt>
@@ -722,7 +742,7 @@
         <dt>Left out</dt>
         <dd>Nothing: every instruction in the period had a plan to compare with, a ramp to read its level from and a flag value.</dd>
         <dt>Limits</dt>
-        <dd>Only Balancing Mechanism instructions are read: no trades, and no wind outside the Balancing Mechanism. At a battery, pumped-storage, interconnector or demand unit, turned up can mean importing less. Half-hours with wind turned down differ from the others in wind and demand, and nothing here allows for that. Gas is most of the energy NESO turns up in every band, including half-hours with no wind turned down as a system action. For the minutes when a later instruction replaces an earlier one, the full difference between the later instructed level and the plan uses the later instruction's flag. This can affect which wind turn-down band the half-hour falls into.</dd>
+        <dd>Only Balancing Mechanism instructions are read: no trades, and no wind outside the Balancing Mechanism. At a battery, pumped-storage, interconnector or demand unit, turned up can mean importing less. Half-hours with wind turned down differ from the others in wind and demand, and nothing here allows for that. Gas is most of the energy NESO turns up in every band, including half-hours with no wind turned down as a system action. When a new instruction replaces an earlier one, the whole difference from plan for those minutes takes the new instruction's flag. This can affect which wind turn-down band the half-hour falls into.</dd>
         <dt>Data</dt>
         <dd>22 August 2025 to 31 October 2026, with data to 31 October 2026 23:30 UTC. Read 27 November 2026, 07:54 UTC.</dd>
         <dt>Method</dt>
@@ -733,14 +753,14 @@
 
   <article id="q25">
     <h3>Do batteries and pumped storage get shorter instructions than power stations?</h3>
-    <p class="answer"><strong>Yes, far more often.</strong> About one in five instructions to the other group, mostly batteries, lasts under 10 minutes (<strong>21%</strong>), and one in six to pumped storage. For gas it is about 1 in 480, and less for hydro, bioenergy and wind.</p>
+    <p class="answer"><strong>Yes: a far larger share of their instructions are short.</strong> About one in five instructions to the "other" group (mostly batteries) belongs to a joined run of back-to-back or overlapping instructions lasting under 10 minutes (<strong>21%</strong>), and one in six to pumped storage. For gas it is about 1 in 480, and less for hydro, bioenergy and wind.</p>
     <figure>
       <div class="chart" id="q25-chart">
         <img src="results/q25_short_instructions_by_fuel_group.png" alt="The other group (mostly batteries) and pumped storage get far more short instructions than power stations" loading="lazy">
       </div>
       <figcaption>Instructions to units with a published fuel type, 22 Aug 2025 – 30 Sep 2026. Source: Elexon BMRS.</figcaption>
     </figure>
-    <p>This covers only units with a published fuel type and measures each instruction by the run of instructions that touch or overlap it; the other group is mostly, not wholly, batteries.</p>
+    <p>This covers only units with a published fuel type. A joined run links back-to-back or overlapping instructions for one unit, but each instruction still counts separately; the other group is mostly, not wholly, batteries.</p>
     <details class="method">
       <summary>How I measured it</summary>
       <dl>
@@ -777,7 +797,7 @@
 
   <article id="q29">
     <h3>How far off is NESO's stored carbon forecast, by month and by time of day?</h3>
-    <p class="answer"><strong>Off by 9.3 g/kWh on average</strong>, about 7.5% of the mean carbon intensity, with almost no lean either way overall. Afternoons came out about 5 g dirtier than forecast and evenings about 6 g cleaner.</p>
+    <p class="answer"><strong>Off by 9.3 g/kWh on average</strong>, about 7.5% of the mean carbon intensity, with little average over- or under-prediction overall. Afternoons came out about 5 g/kWh dirtier than forecast and evenings about 6 g/kWh cleaner.</p>
     <figure>
       <div class="chart" id="q29-time-chart">
         <img src="results/q29_error_by_time_of_day.png" alt="Afternoons came out dirtier than forecast, evenings cleaner" loading="lazy">
@@ -801,13 +821,13 @@
       <summary>How I measured it</summary>
       <dl>
         <dt>Result</dt>
-        <dd>Its misses had a mean size of 9.3 g/kWh, about 7.5% of the mean carbon intensity of 124 g/kWh, with almost no overall bias (mean −0.6). Afternoons (12:00 to 17:59 UTC) came out about 5 g dirtier than forecast and evenings (18:00 to 23:59) about 6 g cleaner.</dd>
+        <dd>Its misses had a mean size of 9.3 g/kWh, about 7.5% of the mean carbon intensity of 124 g/kWh, with almost no overall bias (mean −0.6). Afternoons (12:00 to 17:59 UTC) came out about 5 g/kWh dirtier than forecast and evenings (18:00 to 23:59) about 6 g/kWh cleaner.</dd>
         <dt>Charts</dt>
         <dd>22 August 2025 to 16 August 2026; 4,320 half-hours in each block; times are UTC (add an hour for UK summer time). The part months are 22 to 31 August 2025 and 1 to 16 August 2026. The demand chart is for scale only; no link is tested. It shows mean national demand from NESO's initial outturn (<a href="#national-demand">INDO</a>), on the same 17,280 half-hours, a context count. <a href="results/context_demand.csv">Context data</a></dd>
         <dt>Measure</dt>
         <dd>For every half-hour from 22 August 2025 to 16 August 2026, I take NESO's estimate of what happened minus the forecast its API kept (positive = dirtier than forecast). I describe it by month and by six-hour block of the day in UTC; there is no test.</dd>
         <dt>Data</dt>
-        <dd>17,280 half-hours, each with an error. Winter months came out cleaner than forecast (down to −3.4 in November 2025), April to July slightly dirtier; 1 to 16 August 2026 had the largest misses (mean size 12.1 g, 16 days). A September 2026 exploration had partly seen the overall mean and median (+0.43 and 0, measured with the opposite sign). The "actual" is NESO's own estimate; each month is seen once; this is not a judgement of NESO's method. Read 27 October 2026, 06:15 UTC.</dd>
+        <dd>17,280 half-hours, each with an error. Winter months came out cleaner than forecast (down to −3.4 in November 2025), April to July slightly dirtier; 1 to 16 August 2026 had the largest misses (mean size 12.1 g/kWh, 16 days). A September 2026 exploration had partly seen the overall mean and median (+0.43 and 0, measured with the opposite sign). The "actual" is NESO's own estimate; each month is seen once; this is not a judgement of NESO's method. Read 27 October 2026, 06:15 UTC.</dd>
         <dt>Caveats</dt>
         <dd><a href="#carbon-label-alignment">The half-hour alignment</a> and <a href="#impossible-actual">the one actual of 0 g/kWh</a>: see Limitations.</dd>
         <dt>Method</dt>
@@ -818,7 +838,7 @@
 
   <article id="q28">
     <h3>Do the carbon forecast's misses go with units falling short of their plans?</h3>
-    <p class="answer"><strong>Only slightly.</strong> Under-delivery was <strong>5% larger</strong> in the fifth of half-hours where the carbon forecast missed most than in the fifth where it missed least (90% range 3% to 8%). Sorted by under-delivery instead, the grid came out 2.9 g/kWh cleaner than forecast with the least and 0.9 g/kWh dirtier with the most.</p>
+    <p class="answer"><strong>Only slightly.</strong> Under-delivery was <strong>5% larger</strong> in the fifth of half-hours with the biggest carbon misses than in the fifth with the smallest (90% range 3% to 8%). Sorted by under-delivery instead, the grid came out on average 2.9 g/kWh cleaner than forecast in the fifth with the least under-delivery and 0.9 g/kWh dirtier in the fifth with the most.</p>
     <figure>
       <div class="chart" id="q28-chart">
         <img src="results/q28_shortfall_index_by_miss_fifth.png" alt="Bigger carbon misses came with slightly more under-delivery" loading="lazy">
@@ -842,9 +862,9 @@
           <dt>Size of the lean</dt>
           <dd>Each extra GW of under-delivery went with a carbon miss about 2.8 g/kWh further towards dirtier than forecast (90% range 2.1 to 3.5). The fifth with the most under-delivery came out 3.9 g/kWh dirtier against forecast than the fifth with the least (90% range 2.9 to 5.0); misses had a mean size of 9.3 g/kWh in either direction. Under-delivery in GW is MWh per half-hour × 2 ÷ 1,000. <a href="results/q28_reverse_exploratory.csv">Saved output</a> · <a href="results/q28_reverse_carbon_miss_by_under_delivery_fifth.csv">chart data</a> · <a href="results/context_carbon_intensity.csv">context data</a></dd>
           <dt>Within the same time of day and month</dt>
-          <dd>The chart does not hold time of day or month fixed, and carbon misses differ by both<a class="ref" href="#q29" aria-label="Details, Q29">*</a>, so it may partly reflect them. Within the same time of day and month, each extra GW of under-delivery went with a carbon miss 2.4 g/kWh further towards dirtier than forecast (90% range 1.8 to 3.1), against 2.8 g/kWh with neither held fixed: a positive slope remains within the same time of day and month. Holding them fixed took 0.35 g/kWh per GW off the slope (90% range 0.05 to 0.67). The 90% range is above zero in all four time-of-day blocks and in 7 of the 13 months; in the other 6 it includes zero, and the slope itself is at or below zero only in December, January and February. The slope and range of each of the 4 blocks and 13 months are in the saved output. Q28's 17,278 half-hours, 22 Aug 2025 – 16 Aug 2026; read once on 6 November 2026. Month intervals resample whole days from the whole year, so a month's day count varies between draws. <a href="results/q28_reverse_strata_exploratory.csv">Saved output</a></dd>
+          <dd>The chart does not hold time of day or month fixed, and carbon misses differ by both<a class="ref" href="#q29" aria-label="Details, Q29">*</a>, so it may partly reflect them. Holding time of day and month fixed, each extra GW of under-delivery went with a carbon miss 2.4 g/kWh further towards dirtier than forecast (90% range 1.8 to 3.1), against 2.8 g/kWh with neither held fixed: a positive slope remains within the same time of day and month. Holding them fixed took 0.35 g/kWh per GW off the slope (90% range 0.05 to 0.67). The 90% range is above zero in all four time-of-day blocks and in 7 of the 13 months; in the other 6 it includes zero, and the slope itself is at or below zero only in December, January and February. The slope and range of each of the 4 blocks and 13 months are in the saved output. The same 17,278 half-hours, 22 Aug 2025 – 16 Aug 2026; read once on 6 November 2026. Month intervals resample whole days from the whole year, so a month's day count varies between draws. <a href="results/q28_reverse_strata_exploratory.csv">Saved output</a></dd>
           <dt>Wind level</dt>
-          <dd>Wind output is not held fixed, and both measures are associated with wind level. Sorting the same half-hours into five groups of almost equal size by metered wind, counted on 7 November 2026 with the units studied then: 30% of the calmest group's half-hours are among the 40% of half-hours with the dirtiest misses against forecast, a share that rises with each group to 49% of the windiest; 24% of the calmest group's half-hours are among the 40% with the most under-delivery, rising to 51% of the fourth group, then falling to 34% of the windiest. These shares describe the counts; they are not a test. <a href="results/context_q28_wind_level.csv">Wind level counts</a></dd>
+          <dd>Wind output is not held fixed, and both measures are associated with wind level. Sorting the same half-hours into five groups of almost equal size by metered wind, counted on 7 November 2026 with the units studied then: 30% of the calmest group's half-hours are among the 40% of half-hours with the dirtiest misses against forecast, a share that rises with each group to 49% of the windiest; 24% of the calmest group's half-hours are among the 40% with the most under-delivery, rising to 51% of the fourth group, then falling to 34% of the windiest. With no link, 40% of each wind group would fall there. These shares describe the counts; they are not a test. <a href="results/context_q28_wind_level.csv">Wind level counts</a></dd>
           <dt>How this was set up</dt>
           <dd>An association only. Asked after the first comparison had been read, so not written down before the data was read: a further look at a window already seen, published whatever it showed. Nineteen slopes were read (four by time of day, thirteen by month and two overall), none corrected for reading many.</dd>
         </dl>
@@ -858,7 +878,7 @@
         <dt>Result</dt>
         <dd>5% more under-delivery in the fifth with the biggest misses (90% range 3% to 8%): a small but steady rise. Mean under-delivery per half-hour: 762 MWh in the smallest-miss fifth, 801 MWh in the largest, about 6% of mean national demand from NESO's initial outturn (<a href="#national-demand">INDO</a>), 13,069 MWh a half-hour. <a href="results/context_demand.csv">Context data</a></dd>
         <dt>Data</dt>
-        <dd>17,278 half-hours on 360 days, 22 August 2025 to 16 August 2026; two half-hours on one day have no under-delivery figure. Misses are whole grams, so neighbouring fifths share an edge: 1,360 half-hours missed by exactly 3 g. The overall error of this forecast had already been seen in a September 2026 exploration. Read 26 October 2026, 11:21 UTC, with Q8.</dd>
+        <dd>17,278 half-hours on 360 days, 22 August 2025 to 16 August 2026; two half-hours on one day have no under-delivery figure. Misses are whole grams, so neighbouring fifths share an edge: 1,360 half-hours missed by exactly 3 g/kWh. The overall error of this forecast had already been seen in a September 2026 exploration. Read 26 October 2026, 11:21 UTC, with demand or under-delivery<a class="ref" href="#q8" aria-label="Details, Q8">*</a>.</dd>
         <dt>Settlement runs held</dt>
         <dd>The seven-month run (R3) from 22 August 2025 to 19 January 2026, the four-month run (R2) to 29 April, the two-month run (R1) to 5 July and for 10 to 16 August, and the three-week run (SF) from 6 July to 9 August 2026. No settlement data for these dates arrived after the read. <a href="results/context_q28_runs_held.csv">Runs by month</a>, counted on 7 November 2026, 16:59 UTC.</dd>
         <dt>Caveats</dt>
@@ -871,15 +891,15 @@
 
   <article id="wind-shortfall">
     <h3>When wind farms fall short of their plans, is the grid dirtier?</h3>
-    <p class="answer"><strong>It tended to be, but the size depends on the method.</strong> Across five ways of allowing for planned wind, the estimate ranges from −1.0 to +7.9 g/kWh per extra GW of wind shortfall; two have 90% ranges wholly above zero. The largest, 7.9 (4.9 to 11.2), is the only one that also holds month and time of day fixed.</p>
+    <p class="answer"><strong>It tended to be dirtier, but how much depends on the method.</strong> Across five ways of taking account of how much wind was planned, the estimated change in carbon intensity per extra GW of wind under-delivery runs from −1.0 to +7.9 g/kWh; two of the five have 90% ranges wholly above zero. The largest, 7.9 (4.9 to 11.2), is the only one that also holds month and time of day fixed.</p>
     <figure>
       <div class="chart" id="wind-shortfall-chart">
         <img src="results/q28_wind_shortfall_per_gw.png" alt="A bigger wind shortfall tended to go with a dirtier grid; by how much depends on the method" loading="lazy">
       </div>
       <figcaption>17,279 half-hours, 22 Aug 2025 – 16 Aug 2026, wind units. Source: Elexon BMRS and NESO Carbon Intensity API.</figcaption>
     </figure>
-    <p>The stored forecast moved almost as much (7.1; 3.9 to 10.4), so its miss moved by only about 0.9 (0.2 to 1.5). That does not show the forecast saw the shortfall coming: NESO does not say when the stored forecast is made.<a class="ref" href="#stored-forecast" aria-label="Details, stored forecast">*</a></p>
-    <p><strong>A pattern, not proof of cause, and not the same everywhere:</strong> where the least wind was planned, more shortfall went with a cleaner grid (−30.4). With nothing held fixed the figure is −23.7: windy half-hours are both clean and prone to large shortfalls.</p>
+    <p>In that comparison, each extra GW of wind under-delivery goes with a stored forecast 7.1 g/kWh higher (90% range 3.9 to 10.4), and with a miss only 0.9 g/kWh higher (0.2 to 1.5). That does not show the forecast saw the under-delivery coming: NESO does not say when the stored forecast is made.<a class="ref" href="#stored-forecast" aria-label="Details, stored forecast">*</a></p>
+    <p><strong>A pattern, not proof of cause, and not the same everywhere:</strong> where the least wind was planned, more under-delivery went with a cleaner grid (−30.4). With nothing held fixed the figure is −23.7: windy half-hours are both clean and prone to large under-delivery.</p>
     <details class="method">
       <summary>The five ways of allowing for the plan</summary>
       <dl>
@@ -902,7 +922,7 @@
       </div>
       <dl>
         <dt>Inside one band of planned output</dt>
-        <dd>Taking only the fifth of half-hours with the least wind planned, the figure for the actual is −30.4 (−51.5 to −4.7): there, more shortfall went with a cleaner grid. In the other four fifths it is +4.1 to +9.0, and three of those four ranges include zero.</dd>
+        <dd>Taking only the fifth of half-hours with the least wind planned, the figure for the actual is −30.4 (−51.5 to −4.7): there, more under-delivery went with a cleaner grid. In the other four fifths it is +4.1 to +9.0, and three of those four ranges include zero.</dd>
         <dt>The plain comparison</dt>
         <dd>With nothing held fixed the actual's figure is −23.7 (−30.8 to −16.1). By fifth of wind under-delivery the mean actual falls from 144.7 to 115.3 g/kWh and the mean forecast from 147.4 to 114.6: half-hours with much wind under-delivery are windy, and windy half-hours are clean. That is not an impact.</dd>
         <dt>For scale</dt>
@@ -915,11 +935,11 @@
       <summary>How I measured it</summary>
       <dl>
         <dt>Measure</dt>
-        <dd>Each half-hour, I add up wind units' under-delivery: the shortfall against each farm's own plan with NESO's instructions taken out, not against NESO's wind forecast. It ran from 63 to 2,282 MWh in a half-hour (0.1 to 4.6 GW); the middle fifth of half-hours is 388 to 479 MWh (0.8 to 1.0 GW). Each figure is the change in the carbon actual, the stored forecast or the miss (actual minus forecast) that went with one more GW, with a 90% range from resampling whole days.</dd>
+        <dd>Each half-hour, I add up wind units' under-delivery: the amount below each farm's own plan with NESO's instructions taken out, not against NESO's wind forecast. It ran from 63 to 2,282 MWh in a half-hour (0.1 to 4.6 GW); the middle fifth of half-hours is 388 to 479 MWh (0.8 to 1.0 GW). Each figure is the change in the carbon actual, the stored forecast or the miss (actual minus forecast) that went with one more GW, with a 90% range from resampling whole days.</dd>
         <dt>What cannot be said</dt>
-        <dd>That under-delivery causes the higher actual. The comparison is of half-hours, not of an intervention; weather, demand and imports move with a wind shortfall too. A wind farm's shortfall against its own plan is not NESO's wind forecast miss, which the result on wind and carbon misses<a class="ref" href="#q30" aria-label="Details, Q30">*</a> uses; the two results measure different things.</dd>
+        <dd>That under-delivery causes the higher actual. The comparison is of half-hours, not of an intervention; weather, demand and imports move with wind under-delivery too. A wind farm's under-delivery against its own plan is not NESO's wind forecast miss, which the result on wind and carbon misses<a class="ref" href="#q30" aria-label="Details, Q30">*</a> uses; the two results measure different things.</dd>
         <dt>Data</dt>
-        <dd>17,279 half-hours on 360 days, 22 August 2025 to 16 August 2026: one more than the 17,278 behind carbon misses and under-delivery<a class="ref" href="#q28" aria-label="Details, Q28">*</a>, because by this read the final settlement run had reached 431 of the half-hours. Carbon values, demand and the unit register are as held on 26 October 2026, 11:21 UTC; the shortfall and metered wind as held on 24 November 2026. 286 wind units and 91 gas units of 589. One half-hour holds <a href="#impossible-actual">the one actual of 0 g/kWh</a>, kept. Read 24 November 2026, 07:45 UTC.</dd>
+        <dd>17,279 half-hours on 360 days, 22 August 2025 to 16 August 2026: one more than the 17,278 behind carbon misses and under-delivery<a class="ref" href="#q28" aria-label="Details, Q28">*</a>, because by this read the final settlement run had reached 431 of the half-hours. Carbon values, demand and the unit register are as held on 26 October 2026, 11:21 UTC; the under-delivery and metered wind as held on 24 November 2026. 286 wind units and 91 gas units of 589. One half-hour holds <a href="#impossible-actual">the one actual of 0 g/kWh</a>, kept. Read 24 November 2026, 07:45 UTC.</dd>
         <dt>Caveats</dt>
         <dd><a href="#carbon-label-alignment">The half-hour alignment</a> and <a href="#impossible-actual">the one actual of 0 g/kWh</a>: see Limitations.</dd>
         <dt>How this was set up</dt>
@@ -930,18 +950,18 @@
 
   <article id="q8">
     <h3>Do the carbon forecast's misses go more with demand-forecast misses or with under-delivery?</h3>
-    <p class="answer"><strong>No clear difference: both links are very weak.</strong> The rank correlations are <strong>0.04</strong> for demand and 0.05 for under-delivery, and the gap between them (−0.01, 90% range −0.04 to 0.02) cannot be told apart from zero.</p>
+    <p class="answer"><strong>No clear difference: both links are very weak.</strong> The rank correlations are <strong>0.04</strong> for demand and 0.05 for under-delivery, and the difference between them (−0.01, 90% range −0.04 to 0.02) cannot be told apart from zero.</p>
     <p class="note">17,278 half-hours, 22 Aug 2025 – 16 Aug 2026. Source: Elexon BMRS and NESO Carbon Intensity API.</p>
     <p>This shows what goes together in one year of the stored forecast, not what causes a miss.</p>
     <details class="method">
       <summary>How I measured it</summary>
       <dl>
         <dt>Result</dt>
-        <dd>No clear difference (22 Aug 2025 – 16 Aug 2026): ranking half-hours by the size of each miss and by under-delivery, both links are very weak, with rank correlations of 0.04 for demand and 0.05 for under-delivery. The gap between them is −0.01 (90% range −0.04 to 0.02); to count as stronger, one link needed to lead by 0.1.</dd>
+        <dd>No clear difference (22 Aug 2025 – 16 Aug 2026): ranking half-hours by the size of each miss and by under-delivery, both links are very weak, with rank correlations of 0.04 for demand and 0.05 for under-delivery. The difference between them is −0.01 (90% range −0.04 to 0.02); to count as stronger, one link needed to lead by 0.1.</dd>
         <dt>Measure</dt>
         <dd>For each half-hour I rank how far the stored carbon forecast missed, how far the last demand forecast missed, and total under-delivery. One link counts as stronger only if its rank correlation beats the other by 0.1 or more. The demand miss is the first Initial National Demand Outturn (INDO) minus NESO's last national demand forecast (NDF) before the half-hour.</dd>
         <dt>Data</dt>
-        <dd>The same 17,278 half-hours as Q28, 22 August 2025 to 16 August 2026. Read 26 October 2026, 11:21 UTC.</dd>
+        <dd>The same 17,278 half-hours as carbon misses and under-delivery<a class="ref" href="#q28" aria-label="Details, Q28">*</a>, 22 August 2025 to 16 August 2026. Read 26 October 2026, 11:21 UTC.</dd>
         <dt>Caveats</dt>
         <dd><a href="#carbon-label-alignment">The half-hour alignment</a> and <a href="#impossible-actual">the one actual of 0 g/kWh</a>: see Limitations.</dd>
         <dt>Method</dt>
@@ -952,7 +972,7 @@
 
   <article id="q30">
     <h3>When NESO's wind forecast misses, does its carbon forecast miss too?</h3>
-    <p class="answer"><strong>Barely, in size.</strong> The sizes of the two misses have a rank correlation of <strong>0.01</strong> (90% range −0.01 to 0.03). In direction the link is weak and its sign depends on the measure: −0.17 on delivered wind alone, +0.07 with turned-down wind added back.</p>
+    <p class="answer"><strong>Barely, in size.</strong> The sizes of the two misses have a rank correlation of <strong>0.01</strong> (90% range −0.01 to 0.03). In direction the link is weak and its sign flips with the measure: −0.17 for wind actually produced, +0.07 when wind NESO turned down is added back.</p>
     <figure>
       <div class="chart" id="q30-chart">
         <img src="results/q30_rank_correlations.png" alt="The sizes of wind and carbon forecast misses barely move together; their directions are weakly linked" loading="lazy">
@@ -988,18 +1008,18 @@
 
   <article id="q1">
     <h3>Does the carbon forecast for a half-hour go up or down between its first version, two days ahead, and its last?</h3>
-    <p class="answer"><strong>Up, over the window as a whole.</strong> The median change from first to final forecast was <strong>+19 g/kWh</strong>, and nearly three in four of the changes that were not zero (72.6%) were upward. For scale, a day ahead the forecast ran 21 g/kWh below NESO's outturn estimate.<a class="ref" href="#q10" aria-label="Details, Q10">*</a></p>
+    <p class="answer"><strong>Up, over the window as a whole.</strong> The median change from the first forecast, about two days ahead, to the final one was <strong>+19 g/kWh</strong>, and nearly three in four of the changes that were not zero (72.6%) were upward. For scale, a day ahead the forecast was on average 21 g/kWh too low against the actual (NESO's estimate).<a class="ref" href="#q10" aria-label="Details, Q10">*</a></p>
     <figure>
       <div class="chart" id="q1-chart">
         <img src="results/q1_median_drift_by_time_and_band.png" alt="How far the carbon forecast moved between its first and final version, by time of day and by first-forecast band" loading="lazy">
       </div>
       <figcaption>2,910 complete half-hours, 19 August to 12 November 2026. Source: NESO Carbon Intensity API.</figcaption>
     </figure>
-    <p>This covers one window. On its earliest half-hours the forecast fell on average between a day ahead and its final version<a class="ref" href="#q10" aria-label="Details, Q10">*</a>, across a change in when the archive polls.</p>
+    <p>This covers one window. On its earliest half-hours the forecast fell on average between a day ahead and its final version<a class="ref" href="#q10" aria-label="Details, Q10">*</a>, across a change in when the archive collects forecasts.</p>
     <details class="method">
       <summary>The checks and the earliest half-hours</summary>
       <p>Up, over the window as a whole: the answer is "supported: upward drift". Over 2,910 complete half-hours from 19 August to 12 November 2026, the middle change from first to final forecast was +19 g/kWh and 72.6% of non-zero changes were upward; the method needs at least +2 and at least 55%.</p>
-      <p>On the 2,530 half-hours after 10 September 2026, 05:30 UTC, the middle change was +23 g/kWh and 77.9% of non-zero changes were upward. Q10's mean change from about a day ahead to its final version is negative on the earliest half-hours; Q1's first-to-last measure is not calculated for them. In Q10's saved output, worked by subtraction, the 365 earliest half-hours (19 August to 4 September 2026) have a bias of −7.48, −3.75 and −0.76 g/kWh at 24 hours, 4 hours and half an hour ahead, against +25.24, +9.90 and +3.03 on the 2,499 from 11 September. The forecast's mean change from about a day ahead to its final version, the 24-hour bias minus the half-hour bias, was about −6.7 g/kWh on the 365 and about +22.2 on the 2,499. The exploration of 11 September 2026, of a near-identical measure on 19 August to 10 September, found a middle change of −1.65 g/kWh (mean −0.18, 95% interval −1.60 to +1.17). No half-hour of Q10's sample lies between 4 September and 11 September 2026, 10:30 UTC, so the split falls across a week-long gap as well as the change in the archive's poll schedule on 10 September 2026, from on the half-hour to five minutes after it; the saved output cannot tell a seasonal change from a capture effect.</p>
+      <p>On the 2,530 half-hours after 10 September 2026, 05:30 UTC, the middle change was +23 g/kWh and 77.9% of non-zero changes were upward. In accuracy by lead time<a class="ref" href="#q10" aria-label="Details, Q10">*</a>, the mean change from about a day ahead to the final version is negative on the earliest half-hours; this result's first-to-last measure is not calculated for them. In that result's saved output, worked by subtraction, the 365 earliest half-hours (19 August to 4 September 2026) have a bias of −7.48, −3.75 and −0.76 g/kWh at 24 hours, 4 hours and half an hour ahead, against +25.24, +9.90 and +3.03 on the 2,499 from 11 September. The forecast's mean change from about a day ahead to its final version, the 24-hour bias minus the half-hour bias, was about −6.7 g/kWh on the 365 and about +22.2 on the 2,499. The exploration of 11 September 2026, of a near-identical measure on 19 August to 10 September, found a middle change of −1.65 g/kWh (mean −0.18, 95% interval −1.60 to +1.17). The accuracy result has no half-hours from 4 September to 11 September 2026, 10:30 UTC. That week-long gap also spans the change in the archive's poll schedule on 10 September 2026, from on the half-hour to five minutes after it, so the saved output cannot tell a seasonal change from a capture effect.</p>
       <div class="table-wrap">
         <table class="wrap">
           <caption class="note">The verdict and the checks beside it, 19 August to 12 November 2026; each gives "supported: upward drift"</caption>
@@ -1027,7 +1047,7 @@
         <dt>Seen before the method</dt>
         <dd>The thresholds were set on 5 October 2026, after the exploration of 11 September 2026 had seen 380 of these half-hours; whether they were set knowing it is not recorded. That exploration compared forecasts made 36 to 48 hours ahead with those made 0 to 6 hours ahead, on 851 half-hours, and 54.8% moved down. The part it did not see is 2,530 of the 2,910 half-hours, so its agreement with the whole says nothing about the 380.</dd>
         <dt>Caveats</dt>
-        <dd>One source and one window. The drift is associated with lead time in this archive; it does not say why the forecast moves, and it is not an accuracy result (that is <a href="#q10">Q10</a>).</dd>
+        <dd>One source and one window. The drift is associated with lead time in this archive; it does not say why the forecast moves, and it is not an accuracy result (that is accuracy by lead time<a class="ref" href="#q10" aria-label="Details, Q10">*</a>).</dd>
         <dt>Method</dt>
         <dd>Recorded 5 October 2026 and amended up to 31 October 2026, before any drift value was read. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md#q1-does-the-carbon-intensity-forecast-drift-one-way-between-its-first-and-final-version">Full method</a> · queries <code>q1_forecast_drift_verdict.sql</code>, <code>q1_forecast_drift_splits.sql</code>, <code>q1_forecast_drift_beside.sql</code> and <code>q1_forecast_drift_population.sql</code> · saved outputs: <a href="results/q1_forecast_drift_verdict.csv">verdict</a>, <a href="results/q1_forecast_drift_splits.csv">time of day and band</a>, <a href="results/q1_forecast_drift_beside.csv">beside the verdict</a>, <a href="results/context_q1_population.csv">population</a> · <a href="results/q1_median_drift_by_time_and_band.csv">chart data</a></dd>
       </dl>
@@ -1036,14 +1056,14 @@
 
   <article id="q10">
     <h3>How far off is the carbon forecast a day, four hours and half an hour ahead?</h3>
-    <p class="answer"><strong>Further off the further ahead.</strong> About a day ahead the forecast missed NESO's outturn estimate by <strong>29 g/kWh</strong> on average and ran 21 g/kWh below it; about half an hour ahead, it missed by 13 on average and ran 3 below.</p>
+    <p class="answer"><strong>Further off the further ahead.</strong> About a day ahead the forecast was on average <strong>29 g/kWh</strong> off the actual (NESO's estimate), and 21 g/kWh too low on balance; about half an hour ahead, 13 off and 3 too low.</p>
     <p class="note">2,864 half-hours, 19 August to 12 November 2026. Source: NESO Carbon Intensity API.</p>
-    <p>On the 365 earliest half-hours (19 August to 4 September 2026) the forecast ran above the outturn estimate, not below it; the turn also coincides with a change in when the archive polls.</p>
+    <p>On the 365 earliest half-hours (19 August to 4 September 2026) the forecast was too high on balance, not too low; this switch also coincides with a change in when the archive collects forecasts.</p>
     <details class="method">
       <summary>The table, and where the lean changes direction</summary>
       <p>Over 2,864 half-hours from 19 August to 12 November 2026, about a day ahead the forecast missed NESO's outturn estimate by 29 g/kWh on average and ran 21 g/kWh below it; about half an hour ahead, 13 and 3.</p>
-      <p>The bias changes sign inside the window. In the saved output, worked by subtraction, the 365 earliest half-hours (19 August to 4 September 2026) have a bias of −7.48, −3.75 and −0.76 g/kWh at 24 hours, 4 hours and half an hour ahead, against +25.24, +9.90 and +3.03 on the 2,499 from 11 September. The forecast's mean change from about a day ahead to its final version, the 24-hour bias minus the half-hour bias, was about −6.7 g/kWh on the 365 and about +22.2 on the 2,499. So the positive bias belongs to 11 September to 12 November 2026. No half-hour of Q10's sample lies between 4 September and 11 September 2026, 10:30 UTC, so the split falls across a week-long gap as well as the change in the archive's poll schedule on 10 September 2026, from on the half-hour to five minutes after it; the saved output cannot tell a seasonal change from a capture effect.</p>
-      <p>Q10's falling bias is Q1's upward revision seen against outturn: the same revisions, not separate evidence.</p>
+      <p>The bias changes sign inside the window. In the saved output, worked by subtraction, the 365 earliest half-hours (19 August to 4 September 2026) have a bias of −7.48, −3.75 and −0.76 g/kWh at 24 hours, 4 hours and half an hour ahead, against +25.24, +9.90 and +3.03 on the 2,499 from 11 September. The forecast's mean change from about a day ahead to its final version, the 24-hour bias minus the half-hour bias, was about −6.7 g/kWh on the 365 and about +22.2 on the 2,499. So the positive bias belongs to 11 September to 12 November 2026. This result has no half-hours from 4 September to 11 September 2026, 10:30 UTC. That week-long gap also spans the change in the archive's poll schedule on 10 September 2026, from on the half-hour to five minutes after it, so the saved output cannot tell a seasonal change from a capture effect.</p>
+      <p>This result's falling bias is the upward revision in the forecast's drift<a class="ref" href="#q1" aria-label="Details, Q1">*</a> seen against outturn: the same revisions, not separate evidence.</p>
       <div class="table-wrap">
         <table class="wrap">
           <caption class="note">Error is NESO's outturn estimate minus the forecast, g/kWh, on the same 2,864 half-hours, 19 August to 12 November 2026; 90% ranges in brackets</caption>
@@ -1055,7 +1075,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note">For context, not a test, on the same 2,864 half-hours: at half an hour ahead, repeating the latest outturn estimate missed by less (9.15 g/kWh on average) and so did the API's own final forecast (9.73), against the forecast's 12.56; at 24 and 4 hours ahead the forecast missed by less than repeating the latest outturn estimate (29.34 against 40.63; 20.27 against 30.30). The repeated value is the outturn estimate as later stored, which may not have been available in that form when the forecast was made. The API's final forecast has a bias of +2.34 here and −0.6 in Q29, which cover different windows.</p>
+      <p class="note">For context, not a test, on the same 2,864 half-hours: at half an hour ahead, repeating the latest outturn estimate missed by less (9.15 g/kWh on average) and so did the API's own final forecast (9.73), against the forecast's 12.56; at 24 and 4 hours ahead the forecast missed by less than repeating the latest outturn estimate (29.34 against 40.63; 20.27 against 30.30). The repeated value is the outturn estimate as later stored, which may not have been available in that form when the forecast was made. The API's final forecast has a bias of +2.34 here and −0.6 in misses by month and time of day<a class="ref" href="#q29" aria-label="Details, Q29">*</a>, which cover different windows.</p>
     </details>
     <details class="method">
       <summary>How I measured it</summary>
@@ -1063,9 +1083,9 @@
         <dt>Measure</dt>
         <dd>For each half-hour I take NESO's outturn estimate minus the archive's forecast made about 24 hours, about 4 hours and about half an hour ahead (positive = the outturn estimate was higher than forecast). The mean size of the miss and the bias are described at each lead time; there is no test. This is accuracy by lead time, not skill against a reference forecast.</dd>
         <dt>Lead times</dt>
-        <dd>Each forecast is the counted poll nearest its lead time, within half an hour of it; the half-hour forecast is Q1's final. Shortest, median and longest: 23 h 51 min, 23 h 55 min and 24 h 30 min for the 24-hour forecast; 3 h 51 min, 3 h 55 min and 4 h 30 min for the 4-hour; 21, 25 and 30 minutes for the half-hour. An earlier poll stood in for 6 of the 24-hour picks and 7 of the 4-hour.</dd>
+        <dd>Each forecast is the counted poll nearest its lead time, within half an hour of it; the half-hour forecast is the final one in the forecast's drift<a class="ref" href="#q1" aria-label="Details, Q1">*</a>. Shortest, median and longest: 23 h 51 min, 23 h 55 min and 24 h 30 min for the 24-hour forecast; 3 h 51 min, 3 h 55 min and 4 h 30 min for the 4-hour; 21, 25 and 30 minutes for the half-hour. An earlier poll stood in for 6 of the 24-hour picks and 7 of the 4-hour.</dd>
         <dt>Data</dt>
-        <dd>2,864 half-hours on 68 settlement dates, from the one starting at 21:00 UTC on 19 August 2026 to the one starting at 23:30 UTC on 12 November 2026: Q1's 2,910 less 46 dropped (20 with no 24-hour forecast, 26 with no 4-hour forecast). The 90% ranges resample whole days and are descriptive. Read once on 22 November 2026, 08:26 UTC, after Q1's look.</dd>
+        <dd>2,864 half-hours on 68 settlement dates, from the one starting at 21:00 UTC on 19 August 2026 to the one starting at 23:30 UTC on 12 November 2026: the drift's 2,910 less 46 dropped (20 with no 24-hour forecast, 26 with no 4-hour forecast). The 90% ranges resample whole days and are descriptive. Read once on 22 November 2026, 08:26 UTC, after the drift's look.</dd>
         <dt>Weekdays and weekends</dt>
         <dd>Described, not tested. About a day ahead the bias is +24.42 (90% range +19.61 to +29.78) on weekdays (1,939 half-hours) and +14.04 (+5.60 to +22.24) at weekends (925); the mean size of the miss is 30.17 and 27.58. The bank-holiday cell is empty: 31 August 2026 has no complete trajectory.</dd>
         <dt>Seen before the read</dt>
@@ -1080,11 +1100,11 @@
 </section>
 
 <section id="data-quality" aria-labelledby="data-quality-title">
-  <h2 id="data-quality-title">Can the metered data be trusted?</h2>
+  <h2 id="data-quality-title">How much do meter figures change?</h2>
 
   <article id="q2">
     <h3>How much do metered figures change when Elexon recalculates settlement with later meter data?</h3>
-    <p class="answer"><strong>By a few per cent of the energy.</strong> In the week checked, 3.4% of the energy was revised between the one-week and three-week runs, and <strong>2.3%</strong> (221 GWh of 9,494) between the three-week and two-month runs.</p>
+    <p class="answer"><strong>By a few per cent of the energy.</strong> For 10–16 Aug 2026, Elexon revised 3.4% of the energy between the one-week and three-week settlement runs, and <strong>2.3%</strong> (221 of 9,494 GWh) between the three-week and two-month runs.</p>
     <figure>
       <div class="chart" id="q2-chart">
         <img src="results/q2_moved_energy_by_unit_type.png" alt="Where the 221 GWh of revisions for 10–16 Aug 2026 came from" loading="lazy">
@@ -1096,7 +1116,7 @@
       <summary>How I measured it</summary>
       <dl>
         <dt>Result</dt>
-        <dd>Material by the method's 2% threshold: for settlement dates 10–16 Aug 2026, 3.4% of the energy was revised between the one-week and three-week runs, and 2.3% between the three-week and two-month runs, 77% of that in suppliers' customer accounts. Between the three-week and two-month runs, transmission-connected and embedded units changed in 0.7% of half-hours, but three gas units' revisions, up or down counted alike, came to about 40 GWh, 35% of their own 114 GWh in the three-week run, and 18% of the energy revised between the three-week and two-month runs.</dd>
+        <dd>Material by the method's 2% threshold: for settlement dates 10–16 Aug 2026, 3.4% of the energy was revised between the one-week and three-week runs, and 2.3% between the three-week and two-month runs, 77% of that in suppliers' customer accounts. Between the three-week and two-month runs, transmission-connected and embedded units changed in 0.7% of half-hours, but three gas units' revisions, up or down counted alike, came to about 40 GWh. That is 35% of their own 114 GWh in the three-week run, and 18% of all energy revised between the three-week and two-month runs.</dd>
         <dt>Chart</dt>
         <dd>Settlement dates 10 to 16 August 2026. Among transmission-connected and embedded units, three gas units account for 18% of all the energy revised: nine-tenths of this group's 20%. Other unit types are the units whose identifiers start with C, I, M or V.</dd>
         <dt>Measure</dt>
@@ -1126,13 +1146,20 @@
   <ul>
     <li>Fuel groups are the registry's at each read.</li>
     <li>The metered figure is the latest settlement run held at each read, which differs by date.</li>
-    <li>The plan (PN) is the latest published Final Physical Notification captured after gate closure.</li>
-    <li>Services NESO buys outside the balancing mechanism are not in the instructions (BOALF).</li>
-    <li>The units studied are not the whole grid: wind and solar on local networks outside the Balancing Mechanism are not in them, and batteries with no published fuel type are counted only in settlement revisions<a class="ref" href="#q2" aria-label="Details, Q2">*</a> and what is turned up with wind turned down<a class="ref" href="#q37" aria-label="Details, Q37">*</a>.</li>
+    <li>The plan (PN) is the latest published Final Physical Notification captured after gate closure, the point after which a unit can no longer change its plan for that half-hour.</li>
+    <li>Services NESO buys outside the Balancing Mechanism are not in the instructions (BOALF).</li>
+    <li>The units studied are not the whole grid: wind and solar on local networks outside the Balancing Mechanism are not in them, and batteries with no published fuel type are counted only in settlement revisions<a class="ref" href="#q2" aria-label="Details, Q2">*</a> and what is turned up with wind turned down<a class="ref" href="#q37" aria-label="Details, Q37">*</a>. Some units with a published fuel type are registered by suppliers or virtual lead parties: about 5% of the half-hours behind more or less than planned<a class="ref" href="#q3" aria-label="Details, Q3">*</a>, the instructed share<a class="ref" href="#q12" aria-label="Details, Q12">*</a> and published outages<a class="ref" href="#q5" aria-label="Details, Q5">*</a>, and 4% behind following the plan<a class="ref" href="#q23" aria-label="Details, Q23">*</a>. Their metered figures are settlement allocations, not a station's meter (<a href="results/context_cohort_unit_types.csv">unit types at each read</a>).</li>
     <li>Results that set one measure against another (published outages<a class="ref" href="#q5" aria-label="Details, Q5">*</a>, demand or under-delivery<a class="ref" href="#q8" aria-label="Details, Q8">*</a>, carbon misses and under-delivery<a class="ref" href="#q28" aria-label="Details, Q28">*</a>, wind's shortfall<a class="ref" href="#wind-shortfall" aria-label="Details, wind's shortfall">*</a>, wind and carbon misses<a class="ref" href="#q30" aria-label="Details, Q30">*</a>, what is turned up with wind turned down<a class="ref" href="#q37" aria-label="Details, Q37">*</a> and nuclear output against capacity<a class="ref" href="#q38" aria-label="Details, Q38">*</a>) are associations, not causes. Each result covers the period given beside it and may not hold in another.</li>
-    <li>The forecast's drift<a class="ref" href="#q1" aria-label="Details, Q1">*</a> and accuracy by lead time<a class="ref" href="#q10" aria-label="Details, Q10">*</a> cover one window, 19 August to 12 November 2026, with no winter or spring. Inside it the accuracy result's bias changes sign: negative on its 365 earliest half-hours (19 August to 4 September 2026), positive on the 2,499 from 11 September. The drift's upward direction also holds on the 2,530 half-hours after 10 September 2026, 05:30 UTC; on the earliest half-hours the forecast fell on average between about a day ahead and its final version in the accuracy sample; the drift's own measure was not calculated for them. The split falls across a week-long gap in the sample as well as the change in the archive's poll schedule on 10 September 2026, and the saved outputs cannot tell a seasonal change from a capture effect.</li>
+    <li>The forecast's drift<a class="ref" href="#q1" aria-label="Details, Q1">*</a> and accuracy by lead time<a class="ref" href="#q10" aria-label="Details, Q10">*</a> cover one window, 19 August to 12 November 2026, with no winter or spring. Inside it the accuracy result's bias changes sign: negative on its 365 earliest half-hours (19 August to 4 September 2026), positive on the 2,499 from 11 September. The drift's upward direction also holds on the 2,530 half-hours after 10 September 2026, 05:30 UTC. On the earliest half-hours the forecast fell on average between about a day ahead and its final version in the accuracy sample; the drift's own measure was not calculated for them. The split falls across a week-long gap in the sample as well as the change in the archive's poll schedule on 10 September 2026. The saved outputs cannot tell a seasonal change from a capture effect.</li>
     <li>The results cannot be rebuilt from public data: the archived forecast versions behind them cannot be fetched again from the public APIs, so only GridSkew's own copies hold them; superseded settlement runs cannot be fetched again either and are not copied.</li>
-    <li id="carbon-label-alignment">The carbon API's half-hours may not line up with Elexon's. Four results (demand or under-delivery<a class="ref" href="#q8" aria-label="Details, Q8">*</a>, carbon misses and under-delivery<a class="ref" href="#q28" aria-label="Details, Q28">*</a>, wind's shortfall<a class="ref" href="#wind-shortfall" aria-label="Details, wind's shortfall">*</a> and wind and carbon misses<a class="ref" href="#q30" aria-label="Details, Q30">*</a>) pair each carbon value with the Elexon half-hour of the same label, and misses by month and time of day<a class="ref" href="#q29" aria-label="Details, Q29">*</a> sets the API's actual against its forecast at the same label, as the API publishes them; accuracy by lead time<a class="ref" href="#q10" aria-label="Details, Q10">*</a> sets it against the archive's forecasts at the same label. Compared with the carbon intensity in NESO's <a href="https://www.neso.energy/data-portal/historic-generation-mix">historic generation mix</a>, whose wind figures equal Elexon's at the same half-hour in 99.1% of the 17,280 half-hours from 22 August 2025 to 16 August 2026, the API's actual agrees most closely one half-hour after its own label: within 5 g/kWh in 45.8% of half-hours, against 35.8% at the same label; exactly equal in 5.9%, against 3.6%; a mean absolute difference of 15.3 g/kWh, against 16.8; and a correlation of half-hour changes of 0.61, against 0.43 (0.81 against 0.58 in GMT, 0.52 against 0.37 in BST). The share within 5 g/kWh and the mean absolute difference are best one half-hour after the label in all 13 months. This is a measured alignment, not a documented convention: the API labels each value with a half-hour but does not document whether its estimate is made for that half-hour or another. The stored forecast's half-hourly changes fit best against the actual's changes labelled two half-hours earlier (a correlation of 0.61, against 0.43 at the same label; by coincidence the same pair of figures as above), the edge of the range checked. The results above stand as read; I make no claim about how the alignment bears on them. <a href="results/context_carbon_label_alignment.csv">Alignment counts</a></li>
+    <li id="carbon-label-alignment">The carbon API's half-hours may not line up with Elexon's. Four results (demand or under-delivery<a class="ref" href="#q8" aria-label="Details, Q8">*</a>, carbon misses and under-delivery<a class="ref" href="#q28" aria-label="Details, Q28">*</a>, wind's shortfall<a class="ref" href="#wind-shortfall" aria-label="Details, wind's shortfall">*</a> and wind and carbon misses<a class="ref" href="#q30" aria-label="Details, Q30">*</a>) pair each carbon value with the Elexon half-hour of the same label. Misses by month and time of day<a class="ref" href="#q29" aria-label="Details, Q29">*</a> sets the API's actual against its forecast at the same label, as the API publishes them, and accuracy by lead time<a class="ref" href="#q10" aria-label="Details, Q10">*</a> sets it against the archive's forecasts at the same label. Compared with the carbon intensity in NESO's <a href="https://www.neso.energy/data-portal/historic-generation-mix">historic generation mix</a>, whose wind figures equal Elexon's at the same half-hour in 99.1% of the 17,280 half-hours from 22 August 2025 to 16 August 2026, the API's actual agrees most closely one half-hour after its own label:
+      <ul>
+        <li>within 5 g/kWh in 45.8% of half-hours, against 35.8% at the same label;</li>
+        <li>exactly equal in 5.9%, against 3.6%;</li>
+        <li>a mean absolute difference of 15.3 g/kWh, against 16.8;</li>
+        <li>a correlation of half-hour changes of 0.61, against 0.43 (0.81 against 0.58 in GMT, 0.52 against 0.37 in BST).</li>
+      </ul>
+      The share within 5 g/kWh and the mean absolute difference are best one half-hour after the label in all 13 months. This is a measured alignment, not a documented convention: the API labels each value with a half-hour but does not document whether its estimate is made for that half-hour or another. The stored forecast's half-hourly changes fit best against the actual's changes labelled two half-hours earlier (a correlation of 0.61, against 0.43 at the same label; by coincidence the same pair of figures as above), the edge of the range checked. The results above stand as read; I make no claim about how the alignment bears on them. <a href="results/context_carbon_label_alignment.csv">Alignment counts</a></li>
     <li id="impossible-actual">GridSkew's data hold one impossible carbon actual, 0 g/kWh for 6 August 2026, 11:00 UTC. It lies inside the window of five results (demand or under-delivery<a class="ref" href="#q8" aria-label="Details, Q8">*</a>, carbon misses and under-delivery<a class="ref" href="#q28" aria-label="Details, Q28">*</a>, wind's shortfall<a class="ref" href="#wind-shortfall" aria-label="Details, wind's shortfall">*</a>, misses by month and time of day<a class="ref" href="#q29" aria-label="Details, Q29">*</a> and wind and carbon misses<a class="ref" href="#q30" aria-label="Details, Q30">*</a>), in the August 2026 cell of the misses-by-month result.</li>
   </ul>
   <details class="method">
@@ -1158,7 +1185,7 @@
 </main>
 
 <footer>
-  <p class="stamp">Results read between 11 October and 28 November 2026, from GridSkew <code>@GRIDSKEW_COMMIT@</code>. Each result comes from the query named beside it (five were run by hand: two are kept beside their saved outputs; for the later looks at carbon misses and under-delivery and for wind's shortfall, only the saved outputs are published), read on the date given, with its saved output linked; a few supporting counts come from counts-only checks or unit-level outputs that are not published. Figures are rounded for reading; the CSV files hold full precision. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md">Every method</a></p>
+  <p class="stamp">Results read between 11 October and 28 November 2026, from GridSkew <code>@GRIDSKEW_COMMIT@</code>. Each result comes from the query named beside it, read on the date given, with its saved output linked. Five queries were run by hand: two are kept beside their saved outputs; for the later looks at carbon misses and under-delivery and for wind's shortfall, only the saved outputs are published. A few supporting counts come from counts-only checks or unit-level outputs that are not published. Figures are rounded for reading; the CSV files hold full precision. <a href="https://github.com/JayWatNorm/gridskew/blob/main/docs/research-questions.md">Every method</a></p>
   <p>Contains BMRS data © Elexon Limited copyright and database right 2026. <a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/">BMRS licence</a></p>
   <p>Carbon intensity data: <a href="https://carbonintensity.org.uk/">NESO Carbon Intensity API</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified: aggregated by GridSkew.</p>
   <p>Historic generation mix: <a href="https://www.neso.energy/data-portal/historic-generation-mix">NESO Data Portal</a>, Supported by National Energy SO Open Data. <a href="https://www.neso.energy/data-portal/neso-open-licence">NESO Open Data Licence v1.0</a></p>
