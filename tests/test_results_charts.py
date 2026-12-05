@@ -2924,7 +2924,7 @@ def test_q28s_strata_cut_states_its_saved_figures_and_its_fixed_clause():
         f"{output_date_range([population])}; read once on {strata_read_day(rows)}. "
         "Month intervals resample whole days from the whole year, so a month's day "
         "count varies between draws. "
-        f'<a href="results/{STRATA_QUERY}">Query as run</a> · '
+        f'<a href="results/{STRATA_QUERY}">Query (publication copy)</a> · '
         f'<a href="results/{STRATA_RESULT}">saved output</a></dd>' in block
     )
     overall = [within, pooled]
@@ -3839,12 +3839,13 @@ def test_each_reworded_query_sits_beside_its_saved_output_and_says_so():
         header = (REPOSITORY / "docs" / "results" / query).read_text(encoding="utf-8")
         header = header.split("\n--\n", 1)[0]
         assert (
-            f'<a href="results/{query}">Query as run</a> · '
+            f'<a href="results/{query}">Query (publication copy)</a> · '
             f'<a href="results/{output}">saved output</a>' in page
         )
         assert f"-- Output: {output}" in header
+        assert header.count("Publication copy of the query run by hand on ") == 1
         assert (
-            "Comments and the row labels\n-- it emits are reworded for "
+            "Comments and the\n-- row labels it emits are reworded for "
             "publication; no logic is changed." in header
         )
 
@@ -8734,7 +8735,7 @@ def test_the_wind_fold_outs_give_the_measure_the_contrast_and_the_data_as_held()
     assert (
         f"{figures_read} figures were read, none corrected for reading many; only "
         "the rows above are reported on their own. "
-        f'<a href="results/{WIND_QUERY}">Query as run</a> · '
+        f'<a href="results/{WIND_QUERY}">Query (publication copy)</a> · '
         f'<a href="results/{WIND_OUTPUT}">saved output</a> · '
         '<a href="results/q28_wind_shortfall_per_gw.csv">chart data</a></dd>' in folded
     )

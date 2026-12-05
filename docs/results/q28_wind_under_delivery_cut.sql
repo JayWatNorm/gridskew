@@ -1,7 +1,7 @@
 -- Wind under-delivery against the carbon forecast and the carbon actual, on
 -- Q28's half-hours (settlement dates 22 August 2025 to 16 August 2026).
--- The query as run by hand on 24 November 2026. Comments and the row labels
--- it emits are reworded for publication; no logic is changed.
+-- Publication copy of the query run by hand on 24 November 2026. Comments and the
+-- row labels it emits are reworded for publication; no logic is changed.
 -- Output: q28_wind_under_delivery_cut.csv, without its status row (section 1
 -- line 1).
 -- EXPLORATORY: chosen on 23 November 2026; association only; a further look

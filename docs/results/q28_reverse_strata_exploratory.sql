@@ -2,9 +2,10 @@
 -- slope of the signed carbon forecast error on unit under-delivery, on Q28's
 -- half-hours, within each UTC block, within each settlement month, and
 -- within (block x month) cells.
--- The query as run by hand on 6 November 2026. Comments and the row labels
--- it emits are reworded for publication; no logic is changed.
--- Output: q28_reverse_strata_exploratory.csv.
+-- Publication copy of the query run by hand on 6 November 2026. Comments and the
+-- row labels it emits are reworded for publication; no logic is changed.
+-- Output: q28_reverse_strata_exploratory.csv, which names
+-- q28_reverse_exploratory.sql by its earlier file name, q28_reverse_cut.sql.
 -- EXPLORATORY: strata chosen on 6 November 2026, to be published whatever it
 -- shows; association only; a further look at a window already seen.
 --

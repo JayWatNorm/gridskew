@@ -1,7 +1,7 @@
 -- Q28 reverse cut: the signed carbon forecast error by fifths of unit
 -- under-delivery, on Q28's half-hours.
--- The query as run by hand on 1 November 2026. Comments and the row labels
--- it emits are reworded for publication; no logic is changed.
+-- Publication copy of the query run by hand on 1 November 2026. Comments and the
+-- row labels it emits are reworded for publication; no logic is changed.
 -- Output: q28_reverse_exploratory.csv, which keeps section 1's checks as one
 -- summary line.
 -- EXPLORATORY: chosen on 1 November 2026 after Q28's read; association only.
