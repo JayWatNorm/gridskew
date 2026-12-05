@@ -493,7 +493,9 @@ Q37_TITLE = (
     "On average, the more wind NESO turns down in a half-hour, the more gas it "
     "turns up in it"
 )
-Q38_TITLE = "Nuclear output and the gap below Elexon registry capacity, by month"
+Q38_TITLE = (
+    "Nuclear output and the gap below registered capacity (Elexon's register), by month"
+)
 Q25_TITLE = (
     "The other group (mostly batteries) and pumped storage get far more short "
     "instructions than power stations"
@@ -530,8 +532,10 @@ Q3_READING = (
 Q3_ENERGY_READING = (
     "Each bar is a fuel group's metered energy over the whole period, as a "
     "percentage above or below the energy its units planned. Every half-hour "
-    "counts, with or without a NESO instruction; groups that also take power "
-    "in are left out."
+    "counts, with or without a NESO instruction; power a unit draws is added "
+    "in as positive, in metered and planned energy alike. Pumped storage, the "
+    "other group and interconnectors, which also take power in, and coal, which "
+    "has no plan, are left out."
 )
 Q12_READING = (
     "Each bar adds the sizes of the two parts of a fuel group's gap between "
@@ -1568,7 +1572,8 @@ def draw_energy_against_plan(rows, dates, path):
     axes.margins(x=0.25)
     x_label(
         axes,
-        "Metered energy against planned energy, % (left: below plan; right: above)",
+        "Metered energy against planned energy, %, power a unit draws added in as "
+        "positive (left: below plan; right: above)",
     )
     png_title(
         axes, Q3_ENERGY_TITLE, [f"All half-hours of each group's units, {dates}."]
@@ -1595,6 +1600,7 @@ def write_q3_energy_chart(q3_rows, output):
             axis=axis_title(
                 [
                     "Metered energy against planned energy, %,",
+                    "power a unit draws added in as positive,",
                     dates,
                     "left: below plan · right: above plan",
                 ]
@@ -1605,8 +1611,16 @@ def write_q3_energy_chart(q3_rows, output):
     tooltip = [
         altair.Tooltip("fuel_group_name:N", title="Fuel group"),
         altair.Tooltip("label:N", title="Metered against planned"),
-        altair.Tooltip("metered_twh:Q", title="Metered, TWh", format=".2f"),
-        altair.Tooltip("planned_twh:Q", title="Planned, TWh", format=".2f"),
+        altair.Tooltip(
+            "metered_twh:Q",
+            title="Metered, TWh (power drawn added in as positive)",
+            format=".2f",
+        ),
+        altair.Tooltip(
+            "planned_twh:Q",
+            title="Planned, TWh (power drawn added in as positive)",
+            format=".2f",
+        ),
         altair.Tooltip("unit_periods:Q", title="Half-hours, all units", format=","),
     ]
     # Each bar wears its group's colour and stands on its group's row, so

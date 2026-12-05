@@ -82,13 +82,13 @@
           {
             "field": "metered_twh",
             "format": ".2f",
-            "title": "Metered, TWh",
+            "title": "Metered, TWh (power drawn added in as positive)",
             "type": "quantitative"
           },
           {
             "field": "planned_twh",
             "format": ".2f",
-            "title": "Planned, TWh",
+            "title": "Planned, TWh (power drawn added in as positive)",
             "type": "quantitative"
           },
           {
@@ -102,6 +102,7 @@
           "axis": {
             "title": [
               "Metered energy against planned energy, %,",
+              "power a unit draws added in as positive,",
               "22 Aug 2025 \u2013 26 Sep 2026",
               "left: below plan \u00b7 right: above plan"
             ]
@@ -146,6 +147,7 @@
           "axis": {
             "title": [
               "Metered energy against planned energy, %,",
+              "power a unit draws added in as positive,",
               "22 Aug 2025 \u2013 26 Sep 2026",
               "left: below plan \u00b7 right: above plan"
             ]
@@ -189,7 +191,7 @@
   "title": {
     "anchor": "start",
     "subtitle": {
-      "signal": "containerSize()[0] + 0 * width < 400 ? [\"Each bar is a fuel group's metered energy over the\", \"whole period, as a percentage above or below the\", \"energy its units planned. Every half-hour counts, with\", \"or without a NESO instruction; groups that also take\", \"power in are left out.\"] : (containerSize()[0] + 0 * width < 480 ? [\"Each bar is a fuel group's metered energy over the whole period,\", \"as a percentage above or below the energy its units planned.\", \"Every half-hour counts, with or without a NESO instruction;\", \"groups that also take power in are left out.\"] : (containerSize()[0] + 0 * width < 560 ? [\"Each bar is a fuel group's metered energy over the whole period, as a\", \"percentage above or below the energy its units planned. Every half-hour counts,\", \"with or without a NESO instruction; groups that also take power in are left\", \"out.\"] : (containerSize()[0] + 0 * width < 640 ? [\"Each bar is a fuel group's metered energy over the whole period, as a percentage above or\", \"below the energy its units planned. Every half-hour counts, with or without a NESO\", \"instruction; groups that also take power in are left out.\"] : (containerSize()[0] + 0 * width < 720 ? [\"Each bar is a fuel group's metered energy over the whole period, as a percentage above or below the energy\", \"its units planned. Every half-hour counts, with or without a NESO instruction; groups that also take power\", \"in are left out.\"] : ([\"Each bar is a fuel group's metered energy over the whole period, as a percentage above or below the energy its units\", \"planned. Every half-hour counts, with or without a NESO instruction; groups that also take power in are left out.\"])))))"
+      "signal": "containerSize()[0] + 0 * width < 400 ? [\"Each bar is a fuel group's metered energy over the\", \"whole period, as a percentage above or below the\", \"energy its units planned. Every half-hour counts, with\", \"or without a NESO instruction; power a unit draws is\", \"added in as positive, in metered and planned energy\", \"alike. Pumped storage, the other group and\", \"interconnectors, which also take power in, and coal,\", \"which has no plan, are left out.\"] : (containerSize()[0] + 0 * width < 480 ? [\"Each bar is a fuel group's metered energy over the whole period,\", \"as a percentage above or below the energy its units planned.\", \"Every half-hour counts, with or without a NESO instruction; power\", \"a unit draws is added in as positive, in metered and planned\", \"energy alike. Pumped storage, the other group and\", \"interconnectors, which also take power in, and coal, which has no\", \"plan, are left out.\"] : (containerSize()[0] + 0 * width < 560 ? [\"Each bar is a fuel group's metered energy over the whole period, as a\", \"percentage above or below the energy its units planned. Every half-hour counts,\", \"with or without a NESO instruction; power a unit draws is added in as positive,\", \"in metered and planned energy alike. Pumped storage, the other group and\", \"interconnectors, which also take power in, and coal, which has no plan, are\", \"left out.\"] : (containerSize()[0] + 0 * width < 640 ? [\"Each bar is a fuel group's metered energy over the whole period, as a percentage above or\", \"below the energy its units planned. Every half-hour counts, with or without a NESO\", \"instruction; power a unit draws is added in as positive, in metered and planned energy alike.\", \"Pumped storage, the other group and interconnectors, which also take power in, and coal,\", \"which has no plan, are left out.\"] : (containerSize()[0] + 0 * width < 720 ? [\"Each bar is a fuel group's metered energy over the whole period, as a percentage above or below the energy\", \"its units planned. Every half-hour counts, with or without a NESO instruction; power a unit draws is added\", \"in as positive, in metered and planned energy alike. Pumped storage, the other group and interconnectors,\", \"which also take power in, and coal, which has no plan, are left out.\"] : ([\"Each bar is a fuel group's metered energy over the whole period, as a percentage above or below the energy its units\", \"planned. Every half-hour counts, with or without a NESO instruction; power a unit draws is added in as positive, in\", \"metered and planned energy alike. Pumped storage, the other group and interconnectors, which also take power in, and\", \"coal, which has no plan, are left out.\"])))))"
     },
     "text": {
       "expr": "containerSize()[0] + 0 * width < 400 ? [\"Each fuel group's metered energy against the\", \"energy it planned\"] : (containerSize()[0] + 0 * width < 480 ? [\"Each fuel group's metered energy against the energy it\", \"planned\"] : (containerSize()[0] + 0 * width < 560 ? [\"Each fuel group's metered energy against the energy it planned\"] : (containerSize()[0] + 0 * width < 640 ? [\"Each fuel group's metered energy against the energy it planned\"] : (containerSize()[0] + 0 * width < 720 ? [\"Each fuel group's metered energy against the energy it planned\"] : ([\"Each fuel group's metered energy against the energy it planned\"])))))"

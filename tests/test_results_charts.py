@@ -2430,9 +2430,11 @@ def signed_tenths(value):
 
 WIND_CHART = "q28_wind_shortfall_per_gw.vl.json"
 WIND_OUTPUT = "q28_wind_under_delivery_cut.csv"
-# Words for how a question was set up or judged, which no chart shows.
+WIND_QUERY = "q28_wind_under_delivery_cut.sql"
+# Words for how a question was set up or judged, which no chart shows;
+# registered capacity is a unit's size, not a setup.
 CHART_FRAMING_WORDS = re.compile(
-    r"registered|set in advance|before the read|before reading|unplanned look|"
+    r"registered(?! capacity)|set in advance|before the read|before reading|unplanned look|"
     r"exploratory|needed for|expected|not tested|is tested|would mean yes|"
     r"\bQ\d+",
     re.IGNORECASE,
@@ -2528,6 +2530,9 @@ def test_the_published_wind_output_carries_no_internal_label():
 
 def test_no_chart_shows_how_a_question_was_set_up_or_a_bar_it_had_to_clear(written):
     assert charts_showing_framing_words(written) == {}
+    assert CHART_FRAMING_WORDS.findall(
+        "a registered rule, below registered capacity"
+    ) == ["registered"]
 
 
 def test_the_wind_chart_states_its_half_hours_dates_and_that_it_is_a_pattern(
@@ -2775,6 +2780,7 @@ def test_q28s_reverse_chart_shows_each_fifths_gw_range_and_miss():
 
 
 STRATA_RESULT = "q28_reverse_strata_exploratory.csv"
+STRATA_QUERY = "q28_reverse_strata_exploratory.sql"
 # The wording fixed before the strata read for the within-cell slope's 90%
 # range: above zero, including zero, below zero.
 STRATA_ABOVE_ZERO = "a positive slope remains within the same time of day and month"
@@ -2782,6 +2788,7 @@ STRATA_INCLUDES_ZERO = "no clear slope remains within the same time of day and m
 STRATA_BELOW_ZERO = "the sign reverses within the same time of day and month"
 NUMBER_WORDS = {
     2: "two",
+    3: "three",
     4: "four",
     5: "five",
     6: "six",
@@ -2917,7 +2924,8 @@ def test_q28s_strata_cut_states_its_saved_figures_and_its_fixed_clause():
         f"{output_date_range([population])}; read once on {strata_read_day(rows)}. "
         "Month intervals resample whole days from the whole year, so a month's day "
         "count varies between draws. "
-        f'<a href="results/{STRATA_RESULT}">Saved output</a></dd>' in block
+        f'<a href="results/{STRATA_QUERY}">Query (publication copy)</a> · '
+        f'<a href="results/{STRATA_RESULT}">saved output</a></dd>' in block
     )
     overall = [within, pooled]
     reverse_slope = strata_row(
@@ -2966,7 +2974,7 @@ def test_q28s_strata_slopes_stay_in_the_saved_output_not_on_the_page():
         f"The slope and range of each of the {len(blocks)} blocks and "
         f"{len(months)} months are in the saved output. " in block
     )
-    assert f'<a href="results/{STRATA_RESULT}">Saved output</a>' in block
+    assert f'<a href="results/{STRATA_RESULT}">saved output</a>' in block
     assert "<table" not in block
     for interval_high in per_stratum:
         assert f"to {interval_high}</td>" not in block
@@ -3773,11 +3781,12 @@ def test_q25s_battery_shares_come_from_their_context_count():
     assert '<a href="results/context_q25_battery_named_units.csv">' in article
 
 
-# The saved outputs of the three hand-run queries that are not published.
-HAND_RUN_OUTPUTS_WITHOUT_QUERY = [
-    "q28_reverse_exploratory.csv",
-    "q28_reverse_strata_exploratory.csv",
-    "q28_wind_under_delivery_cut.csv",
+# The three later hand-run queries, published with comments and row labels
+# reworded, each named after its saved output.
+REWORDED_HAND_RUN_QUERIES = [
+    "q28_reverse_exploratory.sql",
+    "q28_reverse_strata_exploratory.sql",
+    "q28_wind_under_delivery_cut.sql",
 ]
 
 
@@ -3787,17 +3796,58 @@ def test_the_footer_counts_the_hand_run_queries_and_those_kept():
     for path in sorted(results.glob("*.sql")):
         kept.append(path.name)
     page = PAGE.read_text(encoding="utf-8")
-    hand_run = len(kept) + len(HAND_RUN_OUTPUTS_WITHOUT_QUERY)
 
-    assert kept == ["q22_first_against_latest_run.sql", "q2_settlement_run_changes.sql"]
-    for output in HAND_RUN_OUTPUTS_WITHOUT_QUERY:
-        assert f'href="results/{output}"' in page
+    assert kept == [
+        "q22_first_against_latest_run.sql",
+        "q28_reverse_exploratory.sql",
+        "q28_reverse_strata_exploratory.sql",
+        "q28_wind_under_delivery_cut.sql",
+        "q2_settlement_run_changes.sql",
+    ]
     assert (
-        f"{NUMBER_WORDS[hand_run].capitalize()} queries were run by hand: "
-        f"{NUMBER_WORDS[len(kept)]} are kept beside their saved outputs; for the "
-        "later looks at carbon misses and under-delivery and for wind's shortfall, "
-        "only the saved outputs are published." in page
+        f"{NUMBER_WORDS[len(kept)].capitalize()} queries were run by hand; all "
+        f"{NUMBER_WORDS[len(kept)]} are kept beside their saved outputs, and the "
+        f"{NUMBER_WORDS[len(REWORDED_HAND_RUN_QUERIES)]} later ones, for carbon "
+        "misses and under-delivery and for wind's shortfall, have comments and row "
+        "labels reworded for publication." in page
     )
+
+
+def test_every_query_the_page_links_is_a_published_file():
+    page = PAGE.read_text(encoding="utf-8")
+    linked = sorted(set(re.findall(r'href="results/([^"]+\.sql)"', page)))
+    missing = []
+    for query in linked:
+        if not (REPOSITORY / "docs" / "results" / query).is_file():
+            missing.append(query)
+
+    assert linked == [
+        "q22_first_against_latest_run.sql",
+        "q28_reverse_exploratory.sql",
+        "q28_reverse_strata_exploratory.sql",
+        "q28_wind_under_delivery_cut.sql",
+        "q2_settlement_run_changes.sql",
+    ]
+    assert missing == []
+
+
+def test_each_reworded_query_sits_beside_its_saved_output_and_says_so():
+    page = PAGE.read_text(encoding="utf-8")
+
+    for query in REWORDED_HAND_RUN_QUERIES:
+        output = query.removesuffix(".sql") + ".csv"
+        header = (REPOSITORY / "docs" / "results" / query).read_text(encoding="utf-8")
+        header = header.split("\n--\n", 1)[0]
+        assert (
+            f'<a href="results/{query}">Query (publication copy)</a> · '
+            f'<a href="results/{output}">saved output</a>' in page
+        )
+        assert f"-- Output: {output}" in header
+        assert header.count("Publication copy of the query run by hand on ") == 1
+        assert (
+            "Comments and the\n-- row labels it emits are reworded for "
+            "publication; no logic is changed." in header
+        )
 
 
 def test_q25s_measure_says_its_share_counts_joined_instructions_not_energy():
@@ -6083,7 +6133,7 @@ def test_the_settlement_run_ages_are_the_measured_runs_in_months():
     expected = [
         "For the days studied here the runs come about one week (II), three "
         f"weeks (SF), {ages[0]}, {ages[1]}, {ages[2]} and {ages[3]} after the "
-        "day; for days from 1 October 2026 a final run at about seven months is "
+        "day; a shorter timetable, with a final run at about seven months, is "
         "proposed.",
         f"the {r2_months}-month run (R2) to 29 April",
     ]
@@ -8685,7 +8735,8 @@ def test_the_wind_fold_outs_give_the_measure_the_contrast_and_the_data_as_held()
     assert (
         f"{figures_read} figures were read, none corrected for reading many; only "
         "the rows above are reported on their own. "
-        f'<a href="results/{WIND_OUTPUT}">Saved output</a> · '
+        f'<a href="results/{WIND_QUERY}">Query (publication copy)</a> · '
+        f'<a href="results/{WIND_OUTPUT}">saved output</a> · '
         '<a href="results/q28_wind_shortfall_per_gw.csv">chart data</a></dd>' in folded
     )
     assert long_date_range([population]) == ("22 August 2025", "16 August 2026")
