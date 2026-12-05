@@ -534,7 +534,8 @@ Q3_ENERGY_READING = (
     "percentage above or below the energy its units planned. Every half-hour "
     "counts, with or without a NESO instruction; power a unit draws is added "
     "in as positive, in metered and planned energy alike. Pumped storage, the "
-    "other group and interconnectors, which also take power in, are left out."
+    "other group and interconnectors, which also take power in, and coal, which "
+    "has no plan, are left out."
 )
 Q12_READING = (
     "Each bar adds the sizes of the two parts of a fuel group's gap between "
