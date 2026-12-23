@@ -41,7 +41,7 @@ nightly job; each test's header says what a row means. On 22 November
   settlement run captures a period first stored under the old ID.
 
 A third, `warn_outturn_period_without_actual`, lists each half-hour the
-carbon API has given no actual for, more than two days before the newest
+carbon API has given no actual for, two days or more before the newest
 capture.
 
 A different count on either (`failures` in `dbt_dev.dbt_node_results`), or
