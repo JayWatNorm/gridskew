@@ -15,7 +15,7 @@ model's and test's result in `dbt_dev.dbt_node_results`.
 | DAG | Runs (UTC) | Usual cause | First action |
 |---|---|---|---|
 | `gridskew_carbon_intensity` | :05 and :35 | The forecast API was down or returned an incomplete set | Do not clear the run: a later run can fetch only the current forecast, so the missed version is gone. [Forecast ingestion](sources/carbon-intensity/011_forecast_ingestion.md) |
-| `gridskew_carbon_intensity_outturn` | 06:00 | An incomplete recent window or a rejected row | Usually none: each run fetches the last seven days again, and the Monday run fills older gaps. [Outturn ingestion](sources/carbon-intensity/021_outturn_ingestion.md#re-fetching-gaps-in-history) |
+| `gridskew_carbon_intensity_outturn` | 06:00 | An incomplete recent window (the source holds no rows for some half-hours) or a rejected row | Usually none: each run fetches the last seven days again, and the Monday run fills older gaps. A gap the source never fills keeps the run failing, once a day with no retry, until it leaves the seven-day window. [Outturn ingestion](sources/carbon-intensity/021_outturn_ingestion.md#re-fetching-gaps-in-history) |
 | `gridskew_elexon_b1610_II`, `_SF`, `_RF` | 00:00 | The settlement run is not fully published yet, or a later run has replaced it | Retries continue for about four days. After that, clear the task while the run is still in force (RF: any time). A replaced run cannot be fetched. [B1610 ingestion](sources/elexon/021_b1610_ingestion.md#one-settlement-date-per-run) |
 | `gridskew_elexon_pn`, `_qpn`, `_boalf` | 00:00 | The API was unavailable; for BOALF, an empty response | Clear the task; for several past days, backfill (below). [PN ingestion](sources/elexon/011_pn_ingestion.md#backfill), [BOALF](sources/elexon/041_boalf_ingestion.md#an-empty-response-fails-the-run) |
 | `gridskew_elexon_qas` | 00:00 | The API was unavailable | Retries continue for about four days; then clear the task. Each run captures the dates 14, 35 and 450 days before its interval, so a date missed at one age is captured at the next, and an Airflow backfill fetches those earlier dates, not the days it names. [QAS ingestion](sources/elexon/091_qas_ingestion.md#three-captures-of-every-date) |
@@ -28,7 +28,7 @@ model's and test's result in `dbt_dev.dbt_node_results`.
 
 ## Nightly warnings
 
-Six tests in `dbt/tests`, named `warn_*`, report rows without failing the
+Seven tests in `dbt/tests`, named `warn_*`, report rows without failing the
 nightly job; each test's header says what a row means. On 22 November
 2026 two of them returned one row:
 
@@ -39,6 +39,10 @@ nightly job; each test's header says what a row means. On 22 November
   the first settlement run and the new ID from a later one. The test reads
   recently captured periods, so the warning returns whenever a later
   settlement run captures a period first stored under the old ID.
+
+A third, `warn_outturn_period_without_actual`, lists each half-hour the
+carbon API has given no actual for, more than two days before the newest
+capture.
 
 A different count on either (`failures` in `dbt_dev.dbt_node_results`), or
 a result from one of the other four, is new. To see the rows, compile the

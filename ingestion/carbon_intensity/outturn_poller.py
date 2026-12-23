@@ -74,7 +74,11 @@ def floor_to_period(value):
 
 
 def missing_period_starts(conn, first_start, last_start):
-    """Return the expected half-hour starts, inclusive, with no stored row."""
+    """Return the expected half-hour starts, inclusive, with no stored actual.
+
+    A half-hour stored only with a null actual counts as missing, so the
+    weekly re-fetch can still pick up an actual the source publishes late.
+    """
 
     with conn.cursor() as cursor:
         cursor.execute(
@@ -83,6 +87,7 @@ def missing_period_starts(conn, first_start, last_start):
             "interval '30 minutes') AS expected(period_start) "
             "LEFT JOIN raw.carbon_intensity_outturn AS stored "
             "ON stored.period_start = expected.period_start "
+            "AND stored.actual IS NOT NULL "
             "WHERE stored.period_start IS NULL "
             "ORDER BY expected.period_start",
             (first_start, last_start),
@@ -117,7 +122,7 @@ def gap_windows(conn, horizon_start, recent_start, request_end):
             continue
 
         logger.warning(
-            "Re-fetching outturn history from %s to %s: %s periods missing",
+            "Re-fetching outturn history from %s to %s: %s periods have no actual",
             window_start.isoformat(),
             window_end.isoformat(),
             missing_count,
@@ -188,8 +193,10 @@ def run(conn):
         raise ContractRejected(
             f"Quarantined {rejected_count} rows due to validation errors"
         )
+    # No retry: it would fetch the same incomplete window, and tomorrow's run
+    # asks for the same seven days again.
     if incomplete_count:
-        raise RuntimeError(
+        raise ContractRejected(
             f"Found {incomplete_count} incomplete Carbon Intensity outturn windows"
         )
 

@@ -148,6 +148,39 @@ def test_process_window_stores_rows_before_checking_completeness(
     assert len(inserted_rows) == len(payload["data"])
 
 
+def test_process_window_stores_a_period_the_source_gives_no_actual(payload):
+    first_row = payload["data"][0]
+    payload["data"][0] = {
+        **first_row,
+        "intensity": {**first_row["intensity"], "actual": None},
+    }
+    request_start = datetime(2026, 8, 1, 0, 0, tzinfo=timezone.utc)
+    request_end = datetime(2026, 8, 1, 3, 0, tzinfo=timezone.utc)
+
+    with (
+        patch(
+            "ingestion.carbon_intensity.outturn_poller.fetch",
+            return_value=payload,
+        ),
+        patch(
+            "ingestion.carbon_intensity.outturn_poller.insert_rows"
+        ) as mock_insert_rows,
+    ):
+        result = process_window(MagicMock(), request_start, request_end, RETRIEVED_AT)
+
+    assert result == (0, False)
+    mock_insert_rows.assert_called_once()
+    inserted_rows = mock_insert_rows.call_args.args[2]
+    assert inserted_rows[0] == (
+        datetime(2026, 7, 31, 23, 30, tzinfo=timezone.utc),
+        datetime(2026, 8, 1, 0, 0, tzinfo=timezone.utc),
+        RETRIEVED_AT,
+        None,
+        156,
+        "moderate",
+    )
+
+
 def test_process_window_skips_completeness_after_rejected_rows(payload):
     conn = Mock()
 
@@ -188,7 +221,10 @@ def test_run_backfills_all_windows_and_reports_the_total_failures(
     payload, summary_output
 ):
     valid_row = payload["data"][0]
-    invalid_row = {**valid_row, "intensity": {**valid_row["intensity"], "actual": None}}
+    invalid_row = {
+        **valid_row,
+        "intensity": {**valid_row["intensity"], "forecast": None},
+    }
     one_row_rejected = {"data": [invalid_row]}
     two_rows_rejected = {"data": [invalid_row, invalid_row]}
     incomplete_window = {"data": [valid_row]}
@@ -327,8 +363,8 @@ def test_a_history_gap_the_source_never_fills_does_not_fail_the_run():
     run_with_one_history_gap((0, False), still_incomplete)
 
 
-def test_an_incomplete_recent_window_still_fails_the_run():
-    with pytest.raises(RuntimeError, match="Found 1 incomplete"):
+def test_an_incomplete_recent_window_fails_the_run_without_a_retry():
+    with pytest.raises(ContractRejected, match="Found 1 incomplete"):
         run_with_one_history_gap((0, True), (0, False))
 
 
