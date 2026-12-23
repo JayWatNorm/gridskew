@@ -13,7 +13,7 @@ in `docs/results/`, that the chart tests in
 
 [test_validation.py](../test_validation.py) checks the Elexon and Carbon
 fixtures against their production contracts. Carbon coverage includes nested
-`intensity` fields and the forecast/outturn nullability difference. B1610
+`intensity` fields and the nullable `actual` of both endpoints. B1610
 decimal quantities are decoded as they are in the poller. Deliberate mutations
 are made in memory, and validation must leave its input unchanged.
 

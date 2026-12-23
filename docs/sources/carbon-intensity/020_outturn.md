@@ -51,7 +51,7 @@ populated, and the API's own examples reach back to 2017.
 | `from` | `str` | Period start |
 | `to` | `str` | Period end |
 | `intensity.forecast` | `int` | One stored value whose timing NESO does not document; not horizon-resolved |
-| `intensity.actual` | `int` or `None` | Null before the actual is published; never null in this table |
+| `intensity.actual` | `int` or `None` | Null before the actual is published; the source also leaves some settled half-hours null, and the table stores them so |
 | `intensity.index` | `str` | Band at time of publication |
 
 **`actual` appears roughly 15 minutes after a period closes.** The API does not
@@ -98,9 +98,21 @@ docs.
 ### Nullability
 
 The raw `actual` and `forecast_final` columns remain nullable so PostgreSQL
-cannot discard unexpected source evidence. The outturn contract requires
-non-null `intensity.actual` and `intensity.forecast` because the poller requests
-settled periods. A null value is retained in quarantine and the run fails.
+cannot discard unexpected source evidence. The outturn contract requires a
+non-null `intensity.forecast`; a null one is retained in quarantine and the
+run fails. It allows a null `intensity.actual`: the source publishes some
+settled half-hours with a stored forecast and no actual, and the row is
+stored as it comes. `int_carbon_outturn__latest` keeps only captures that
+hold an actual.
+
+### Half-hours without an actual
+
+The dbt test `warn_outturn_period_without_actual`, run by the nightly job,
+warns on every half-hour that has no actual in any capture, from the first
+stored period to two days before the newest capture. Such a half-hour has
+either no stored row (the source returned none) or only rows with a null
+actual. The Monday run keeps asking for these half-hours, and one leaves the
+list when the source supplies its actual.
 
 ### Impossible values
 

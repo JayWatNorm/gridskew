@@ -53,7 +53,8 @@
       - name: actual
         description: >
           Observed carbon intensity for the settlement period, in
-          gCO2/kWh. Expected to be non-null in outturn ingestion
+          gCO2/kWh. Null where the source publishes the period with no
+          actual
       - name: intensity_index
         description: >
           API-defined qualitative band for the observed intensity.

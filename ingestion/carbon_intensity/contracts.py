@@ -25,7 +25,8 @@ OUTTURN_SPEC = {
         "nullable": False,
         "fields": {
             "forecast": {"type": int, "required": True, "nullable": False},
-            "actual": {"type": int, "required": True, "nullable": False},
+            # The source publishes some settled half-hours with no actual.
+            "actual": {"type": int, "required": True, "nullable": True},
             "index": {"type": str, "required": True, "nullable": False},
         },
     },

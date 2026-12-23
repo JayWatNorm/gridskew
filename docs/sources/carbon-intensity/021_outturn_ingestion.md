@@ -40,8 +40,10 @@ look-back. The seven-day look-back reaches neither.
 
 The Monday run therefore compares the stored history with the expected
 half-hours, from one day inside the one-year horizon to the start of the
-look-back, and re-fetches every 30-day window that holds a missing period. It
-logs a warning naming each window and its missing count.
+look-back, and re-fetches every 30-day window that holds a missing period. A
+half-hour stored only with a null `actual` counts as missing, so an actual
+the source publishes late is still picked up. The run logs a warning naming
+each window and its missing count.
 
 - **The look-back runs first.** A failing history request cannot stop late
   actuals from landing.
@@ -56,15 +58,17 @@ logs a warning naming each window and its missing count.
 - **A re-fetched window that is still incomplete is a logged warning**, after
   its rows are stored. A period the source never supplies stays missing in
   every re-fetch, so failing on it would turn every Monday run red for a year.
-  An incomplete recent window, and any rejected row, still fails the run; a
-  rejected row fails it at once, without a retry, because a retry fetches the
-  same rows.
+  An incomplete recent window, and any rejected row, still fails the run.
+  Both fail it at once, without a retry, because a retry fetches the same
+  response and the next day's run asks for the same seven days again. A
+  failed request or an empty response is retried.
 
 ## Validation and quarantine
 
 Each request must return a dictionary containing a non-empty `data` list. Rows
-are checked against the outturn contract, which requires non-null `actual` and
-final forecast values.
+are checked against the outturn contract, which requires a non-null stored
+forecast and allows a null `actual`
+([020_outturn.md](020_outturn.md#nullability)).
 
 Rejected rows retain that chunk's `from` and `to` context in quarantine.
 Compatible rows are still loaded. During a backfill, validation-rejected chunks

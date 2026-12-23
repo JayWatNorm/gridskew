@@ -220,9 +220,9 @@ def test_b1610_contract_rejects_a_binary_float_quantity():
     assert warnings == []
 
 
-def test_forecast_allows_null_actual_but_outturn_rejects_it(forecast_row):
+def test_forecast_and_outturn_both_allow_a_null_actual(forecast_row):
     forecast_errors, _ = validate_row(forecast_row, FORECAST_SPEC)
     outturn_errors, _ = validate_row(forecast_row, OUTTURN_SPEC)
 
     assert forecast_errors == []
-    assert outturn_errors == ["Null not permitted: intensity.actual"]
+    assert outturn_errors == []

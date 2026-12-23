@@ -13,8 +13,9 @@ logger = logging.getLogger(__name__)
 
 
 class ContractRejected(RuntimeError):
-    """Rows failed the source contract. A retry fetches the same rows, so
-    the DAGs fail the task at once instead of retrying."""
+    """A response failed the source contract: rows were rejected, or a window
+    came back incomplete. A retry fetches the same response, so the DAGs fail
+    the task at once instead of retrying."""
 
 
 def process_rows(

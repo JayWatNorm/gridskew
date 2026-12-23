@@ -44,8 +44,8 @@ sources:
           - name: actual
             description: >
               Observed carbon intensity for the settlement period, in
-              gCO2/kWh. Never null: the outturn poller's contract quarantines
-              a null.
+              gCO2/kWh. Null where the source publishes the period with no
+              actual.
 
           - name: intensity_index
             description: >
